@@ -1,6 +1,7 @@
 // Browser smoke test: drives the real game in headless Chromium with software WebGPU
 // (SwiftShader via Vulkan) through every region, a fight, death, and every menu.
-// Fails on any console error, GPU validation error, blank frame or wrong HUD state.
+// Fails on any console error or warning (including a model or audio file that fails to load),
+// GPU validation error, blank frame, missing Meshy models or wrong HUD state.
 // Run: npm run test:browser   (needs Playwright + Chromium; screenshots go to tests/browser/out/)
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -8,7 +9,7 @@ const http = require('http');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
 const OUT = process.argv[2] || path.join(__dirname, 'out');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.wgsl': 'text/plain', '.png': 'image/png', '.json': 'application/json' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.wgsl': 'text/plain', '.png': 'image/png', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.mp3': 'audio/mpeg' };
 const server = http.createServer((req, res) => {
   const file = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
   if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
@@ -37,6 +38,8 @@ const scenarios = [
   { name: 'menus', save: base({ settlement: { width: 10, height: 10, buildings: [{ id: 'cottage-1', type: 'cottage', x: 0, z: 0, w: 2, h: 2, rotation: 0, appeal: 5 }, { id: 'garden-2', type: 'garden', x: 3, z: 0, w: 2, h: 2, rotation: 0, appeal: 8 }], residents: [{ id: 'mira', homeId: 'cottage-1', request: null }], level: 1, starterGranted: true }, player: { x: 23, z: 12 } }),
     steps: ['KeyI', 'KeyB', 'KeyP', 'KeyL', 'Escape'].flatMap(k => [{ key: k, ms: 60 }, { wait: 300, shot: k, text: k === 'KeyL' ? '#leisure-content' : null }, { key: k, ms: 60 }, { wait: 200 }]),
     expectFloor: 'Hearthvale', expectText: 'Cast your line' },
+  { name: 'social', save: base({ settlement: { width: 10, height: 10, buildings: [{ id: 'cottage-1', type: 'cottage', x: 0, z: 0, w: 2, h: 2, rotation: 0, appeal: 5 }], residents: [{ id: 'mira', homeId: 'cottage-1', request: null }], level: 1, starterGranted: true }, player: { x: 11, z: 10 } }),
+    steps: [{ key: 'KeyF', ms: 60 }, { wait: 1500, shot: 'talk', text: '#social-content' }, { key: 'Escape', ms: 60 }, { wait: 300 }], expectFloor: 'Hearthvale', expectText: 'seeds in the ruins' },
 ];
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -73,13 +76,19 @@ const scenarios = [
       };
     }, sc.save ? JSON.stringify(sc.save) : null);
     await page.goto(URL_);
+    if (sc.name === 'fresh-village') await page.waitForTimeout(800), await page.screenshot({ path: `${OUT}/title.png` });
     await page.click('#start-button');
-    await page.waitForTimeout(1500);
+    await page.waitForFunction(() => window.__models, null, { timeout: 60000 }).catch(() => errs.push('Meshy models never finished loading'));
+    await page.waitForTimeout(800);
+    // The game clamps each frame to 33ms of game time, so under software WebGPU (often ~12fps here) it runs
+    // slower than real time. Scale every hold and wait so each step covers the intended game time.
+    const fps = await page.evaluate(() => new Promise(r => { let n = 0; const t0 = performance.now(); const f = () => { n++; if (performance.now() - t0 < 1000) requestAnimationFrame(f); else r(n); }; requestAnimationFrame(f); }));
+    const slow = Math.min(4, Math.max(1, 30 / fps));
     const toasts = [], texts = [];
     for (const st of sc.steps) {
-      if (st.key) { await page.keyboard.down(st.key); await page.waitForTimeout(st.ms || 200); await page.keyboard.up(st.key); toasts.push(await page.$eval('#toast', e => e.textContent)); }
+      if (st.key) { await page.keyboard.down(st.key); await page.waitForTimeout((st.ms || 200) * slow); await page.keyboard.up(st.key); toasts.push(await page.$eval('#toast', e => e.textContent)); }
       if (st.waitToast) await page.waitForFunction(t => window.__toasts.some(x => x.includes(t)), st.waitToast, { timeout: 15000 }).catch(() => errs.push(`never saw "${st.waitToast}"`));
-      if (st.wait) await page.waitForTimeout(st.wait);
+      if (st.wait) await page.waitForTimeout(st.wait * slow);
       if (st.toast) toasts.push(await page.$eval('#toast', e => e.textContent) + ' [hp ' + await page.$eval('#health-text', e => e.textContent) + ']');
       if (st.shot) await page.screenshot({ path: `${OUT}/${sc.name}-${st.shot}.png` });
       if (st.text) texts.push(await page.$eval(st.text, e => e.textContent));
@@ -98,7 +107,7 @@ const scenarios = [
     if (sc.expectHpAbove && !(parseInt(hud.hp) > sc.expectHpAbove)) errs.push(`hp ${hud.hp} not above ${sc.expectHpAbove}`);
     const ok = !errs.length;
     if (!ok) failures++;
-    console.log(`${ok ? 'PASS' : 'FAIL'} ${sc.name} floor=${hud.floor} hp=${hud.hp} coins=${hud.coins} quest="${hud.quest}" colours=${colours}`);
+    console.log(`${ok ? 'PASS' : 'FAIL'} ${sc.name} fps=${fps} floor=${hud.floor} hp=${hud.hp} coins=${hud.coins} quest="${hud.quest}" colours=${colours}`);
     console.log('   toasts: ' + [...new Set(toasts.filter(Boolean))].join(' | '));
     errs.forEach(e => console.log('   ' + e));
     await page.close();

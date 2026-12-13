@@ -42,7 +42,13 @@ index.html             Application shell and HUD
 style.css              Responsive interface
 shaders/world.wgsl     Toon-lit WebGPU shader
 js/main.js             Game loop, input routing, quest progression
-js/renderer.js         WebGPU device, pipeline, depth and frame submission
+js/renderer.js         WebGPU device, world + model pipelines, culling and frame submission
+js/gltf.js             Binary glTF (GLB) parser and vertex interleaving
+js/skeleton.js         Clip sampling, pose blending and joint palettes
+js/models.js           Model library, placement and per-frame instance lists
+js/audio.js            Music, sound effects, voices and synth fallback
+shaders/model.wgsl     Textured, skinned, instanced model shader
+assets/                Meshy models, ElevenLabs art, music, sound effects and voices
 js/world.js            Procedural scene assembly and camera placement
 js/mesh.js             Small procedural triangle/primitive builder
 js/input.js            Keyboard and pointer input
@@ -61,7 +67,7 @@ tests/                 Browser/manual verification checklist
 
 - No game framework and no runtime engine dependency.
 - Simulation state is plain data and remains separate from rendering.
-- All geometry in this slice is generated procedurally; no copyrighted game assets are used.
+- Models, art, music and voices were generated for this game with Meshy and ElevenLabs (see `assets/CREDITS.md`). The procedural geometry remains as a fallback, so no copyrighted game assets are used.
 - WebGPU is the primary renderer. A WebGL fallback is intentionally not included in the first milestone.
 - Keep features modular and testable as the project grows.
 
@@ -96,10 +102,19 @@ After restoring the waystone, travel to the western gate at (-29, 18) and press 
 
 See `docs/RELEASE-CANDIDATE.md` for the final milestone scope and outstanding validation. Talk to recruited residents with F outside their cottage. Standard gamepad: left stick move, right stick camera, A dodge, B attack, X heavy, Y interact, LB guard, RB target, LT lumen bomb, Start pause, Select inventory. Touch controls appear on coarse-pointer devices. Audio is optional in Pause. Autosave occurs every 30 gameplay seconds.
 
+## Models, art and sound (1.0.0-rc.3)
+
+- Characters, enemies, cottages, trees and the waystone are Meshy models loaded from `assets/models/` while the title
+  screen is up. Rowan, the guardians, sentinels, the Architect, Mira and Elowen are rigged and animated.
+- Each area has its own looping score, combat and menus have sound effects, and resident dialogue is voiced
+  (ElevenLabs). Audio starts when you press "Begin the Chronicle"; mute it or set the volume from Pause.
+- The procedural shapes and synthesized chimes still draw and play if an asset cannot load.
+- Sources and voices: `assets/CREDITS.md`.
+
 ## Testing and balance (1.0.0-rc.2)
 
-- `npm test` runs 89 Node tests. They include `tests/balance.test.js`, where a bot plays the vault and the Citadel
+- `npm test` runs 97 Node tests. They include `tests/balance.test.js`, where a bot plays the vault and the Citadel
   48 times across three skill levels and both weapon branches.
 - `npm run test:browser` loads the real game in headless Chromium with software WebGPU and drives every region,
-  a fight, a death and every menu. It needs Playwright with Chromium installed (`npm i -D playwright && npx playwright install chromium`).
+  a fight, a death, every menu and a conversation, and fails if a model, image or sound fails to load. It needs Playwright with Chromium installed (`npm i -D playwright && npx playwright install chromium`).
 - Balance numbers and the reasoning behind them are in `docs/BALANCE.md`.

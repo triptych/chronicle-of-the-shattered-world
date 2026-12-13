@@ -1,0 +1,49 @@
+# Asset credits
+
+Every asset in this folder was generated for this game from original prompts; none is taken from another game.
+The procedural shapes in `js/world.js` and `js/characters.js` remain as the fallback when a file cannot load.
+
+## Models — Meshy (`assets/models/`)
+
+Made with Meshy text-to-3D (preview, then refine with textures), then repacked with 1024 px JPEG textures.
+
+| File | Used for | Rig |
+|---|---|---|
+| `rowan.glb` | Rowan, the hero | Meshy rig, walk + run clips |
+| `guardian.glb` | Vault guardians and the warden (larger, tinted) | Meshy rig, walk + run clips |
+| `sentinel.glb` | Clockwork sentinels | Meshy rig, walk + run clips |
+| `architect.glb` | The Architect (Citadel boss) | Meshy rig, walk + run clips |
+| `villager_f.glb` | Mira and Elowen (tinted apart) | Meshy rig, walk + run clips |
+| `villager_m.glb` | Tobin and Aster (tinted apart) | static (not rigged yet) |
+| `wisp.glb` | Citadel wisps | static; floats, so not a humanoid rig |
+| `cottage.glb` | Hearthvale cottages and settlement buildings | static |
+| `tree.glb` | Village and Whisperwood trees | static |
+| `waystone.glb` | The waystone (dim until restored) | static |
+
+## Art — ElevenLabs image generation (`assets/art/`)
+
+- `title.webp`: title-screen painting.
+- `portrait_rowan.webp`, `portrait_mira.webp`, `portrait_tobin.webp`, `portrait_elowen.webp`, `portrait_aster.webp`:
+  character portraits, centre-cropped to 384 px squares.
+
+## Music — ElevenLabs music (`assets/audio/music/`)
+
+Each track was trimmed to a seamless loop with a 3 s crossfade and loudness-normalised to −18 LUFS:
+`hearthvale.mp3` (present village), `past.mp3` (Hearthvale a century ago), `forest.mp3` (Whisperwood),
+`vault.mp3` (Memory Vault), `citadel.mp3` (Clockwork Citadel).
+
+## Sound effects — ElevenLabs sound effects (`assets/audio/sfx/`)
+
+18 cues, silence-trimmed and normalised to −16 LUFS: swing, hit, heavy, telegraph, hurt, dodge, parry, block,
+enemydeath, bomb, death, pickup, portal, click, evolve, splash, build, quest.
+
+## Voices — ElevenLabs text to speech (`assets/audio/voice/`)
+
+Every line the residents speak, plus Aster's line in the past, normalised to −16 LUFS.
+
+| Character | Voice (ElevenLabs library) | Files |
+|---|---|---|
+| Mira | Georgia K | `mira_intro`, `mira_request`, `mira_lore`, `mira_thanks` |
+| Tobin | Alan Ace | `tobin_intro`, `tobin_request`, `tobin_lore`, `tobin_thanks` |
+| Elowen | Nan – Warm Vintage Storyteller | `elowen_intro`, `elowen_request`, `elowen_lore`, `elowen_thanks` |
+| Aster | Eldrin | `aster_grove` |
