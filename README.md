@@ -20,7 +20,8 @@ Open <http://localhost:8080>. Use a recent Chrome or Edge build with WebGPU enab
 - **Mouse wheel:** camera distance
 - **Space:** dodge burst
 - **Shift:** run
-- **J:** sword attack
+- **J:** sword attack (combo), **H:** heavy, **K:** guard/parry, **T:** lock target
+- **G:** throw a Lumen Bomb (inside dungeons)
 - **F:** interact
 - **Esc:** pause
 
@@ -93,4 +94,12 @@ After restoring the waystone, travel to the western gate at (-29, 18) and press 
 
 ## 1.0 release candidate
 
-See `docs/RELEASE-CANDIDATE.md` for the final milestone scope and outstanding validation. Talk to recruited residents with F outside their cottage. Standard gamepad: left stick move, right stick camera, A dodge, B attack, X heavy, Y interact, LB guard, RB target, Start pause, Select inventory. Touch controls appear on coarse-pointer devices. Audio is optional in Pause. Autosave occurs every 30 gameplay seconds.
+See `docs/RELEASE-CANDIDATE.md` for the final milestone scope and outstanding validation. Talk to recruited residents with F outside their cottage. Standard gamepad: left stick move, right stick camera, A dodge, B attack, X heavy, Y interact, LB guard, RB target, LT lumen bomb, Start pause, Select inventory. Touch controls appear on coarse-pointer devices. Audio is optional in Pause. Autosave occurs every 30 gameplay seconds.
+
+## Testing and balance (1.0.0-rc.2)
+
+- `npm test` runs 89 Node tests. They include `tests/balance.test.js`, where a bot plays the vault and the Citadel
+  48 times across three skill levels and both weapon branches.
+- `npm run test:browser` loads the real game in headless Chromium with software WebGPU and drives every region,
+  a fight, a death and every menu. It needs Playwright with Chromium installed (`npm i -D playwright && npx playwright install chromium`).
+- Balance numbers and the reasoning behind them are in `docs/BALANCE.md`.

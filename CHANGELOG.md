@@ -81,3 +81,19 @@
 ## 0.18.0 — Refinement
 
 ## 1.0.0-rc.1 — Integrated release candidate
+
+## 1.0.0-rc.2 — First real run and balance pass
+- First time the game ran in a browser: every region (village, past, forest, vault, citadel), a fight, death and every menu
+  render in headless Chromium with software WebGPU, with no console or GPU validation errors. `npm run test:browser` repeats this.
+- Rebalanced combat from bot simulation; see `docs/BALANCE.md`. Before, every enemy died in under 2 s, a player who never
+  defended lost 18 HP in the whole game, and the tier-3 weapon unlocked 5 s into the first dungeon.
+- Enemy stats, element matchups and XP/loot are now data in `content.js` (`ENEMIES`, `ELEMENTS`, `PLAYER`).
+- New rules: light attacks cost 12 stamina, whiffed enemy attacks stagger, healing items have a 10 s cooldown,
+  HP regenerates outside dungeons, and forest landmarks renew crystal and essence.
+- Lumen bombs are usable (G, gamepad LT, touch "Bomb"); the duplicate Lumen Lens crafting recipe that bypassed the
+  photography invention was removed.
+- Fixed: entering the Citadel said "The Memory Vault remembers you."; closing the Build menu always teleported the player
+  to the village centre; dungeon caches awarded meaningless memory shards (they now give crowns and fiber);
+  HP showed fractions; missing favicon 404.
+- Kill messages name the enemy, and the game now says when your weapon can evolve.
+- 89 automated tests (was 72), including a 48-run campaign balance suite and a start-to-finish story test.

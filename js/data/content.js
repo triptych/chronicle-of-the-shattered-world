@@ -14,8 +14,7 @@ export const EVOLUTIONS={
 };
 export const RECIPES={
   healing_broth:{name:'Sunroot Broth',cost:{fiber:2,essence:1},output:{item:'sunroot_broth',qty:1}},
-  lumen_bomb:{name:'Lumen Bomb',cost:{crystal:2,parts:1},output:{item:'lumen_bomb',qty:2}},
-  lumen_lens:{name:'Lumen Lens',cost:{crystal:3,parts:2,essence:2},output:{item:'lumen_lens',qty:1}}
+  lumen_bomb:{name:'Lumen Bomb',cost:{crystal:2,parts:1},output:{item:'lumen_bomb',qty:2}}
 };
 export const BUILDINGS={
   cottage:{name:'Hearth Cottage',w:2,h:2,cost:{timber:8,stone:2},appeal:5,service:'resident-home'},
@@ -33,3 +32,17 @@ export const FISH=[
   {id:'silverfin',name:'Silverfin',rarity:1,weight:48},{id:'reedcarp',name:'Reed Carp',rarity:1,weight:30},
   {id:'moonperch',name:'Moon Perch',rarity:2,weight:16},{id:'glasskoi',name:'Glass Koi',rarity:3,weight:6}
 ];
+export const PLAYER={maxHp:100,staminaRegen:18,safeRegen:6,lightCost:12,heavyCost:25,whiffStagger:.6,healCooldown:10};
+// Enemy stats. Array values are per Architect phase (1, 2, 3). xp goes to the equipped weapon; drops are granted on defeat.
+const LOOT={ore:1,fiber:1,crystal:2,essence:1,parts:1},BOSS_LOOT={ore:2,fiber:2,crystal:4,essence:2,parts:2};
+export const ENEMIES={
+  guardian:{name:'Vault Guardian',hp:160,damage:12,windup:.6,recover:1.4,speed:1.4,reach:1.5,xp:25,drops:LOOT},
+  warden:{name:'Vault Warden',hp:380,damage:16,windup:.6,recover:1.2,speed:1.6,reach:1.8,xp:45,drops:BOSS_LOOT},
+  wisp:{name:'Sky Wisp',hp:200,damage:13,windup:.45,recover:1.1,speed:2.4,reach:1.5,xp:35,drops:LOOT},
+  sentinel:{name:'Brass Sentinel',hp:420,damage:20,windup:.75,recover:1.6,speed:1.3,reach:1.7,xp:35,drops:LOOT},
+  architect:{name:'The Architect',hp:1500,damage:[13,16,20],windup:[.65,.55,.45],recover:[1.5,1.25,1],speed:[1.3,2,3],reach:[2.2,3.5,2.2],xp:60,drops:BOSS_LOOT}
+};
+// Damage multipliers by weapon element against enemy kind: Gale blades unbalance the Architect's sky engine but pass through wisps; Rootfang cracks sentinel plating.
+// Thrown with G inside dungeons: damages every guardian in radius and interrupts its wind-up.
+export const LUMEN_BOMB={damage:60,radius:5,stun:1.5};
+export const ELEMENTS={wind:{wisp:.75,architect:1.25},nature:{sentinel:1.25}};
