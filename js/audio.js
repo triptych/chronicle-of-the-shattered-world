@@ -4,6 +4,7 @@ let ctx,master,buses,enabled=false,level=.7,musicName='',musicNode=null,voiceNod
 const base=new URL('../assets/audio/',import.meta.url);
 export const SFX=['swing','hit','heavy','telegraph','hurt','dodge','parry','block','enemydeath','bomb','death','pickup','portal','click','evolve','splash','build','quest'];
 export const TRACKS=['hearthvale','past','forest','vault','citadel'];
+export const NARRATION=['intro_1','intro_2','intro_3','intro_4','intro_5'],TALLOW=['tallow_hello','tallow_shards','tallow_vault','tallow_restored'];
 const buffers=new Map(),failed=new Set();
 function load(path){if(!buffers.has(path))buffers.set(path,fetch(new URL(path,base)).then(r=>{if(!r.ok)throw new Error(`${r.status} ${path}`);return r.arrayBuffer();}).then(b=>ctx.decodeAudioData(b)).catch(e=>{failed.add(path);console.warn('Audio unavailable:',path,e.message);return null;}));return buffers.get(path);}
 const bus=(value,to)=>{const g=ctx.createGain();g.gain.value=value;g.connect(to);return g;};
@@ -20,7 +21,9 @@ export function sfx(name,{gain=1,rate=1,vary=0}={}){if(!enabled||!ctx)return;loa
 export function music(track){if(!enabled||!ctx||track===musicName)return;musicName=track;load(`music/${track}.mp3`).then(buf=>{if(!buf||musicName!==track)return;const now=ctx.currentTime,old=musicNode;if(old){old.gain.gain.setTargetAtTime(0,now,.6);old.source.stop(now+3);}const source=ctx.createBufferSource(),gain=ctx.createGain();source.buffer=buf;source.loop=true;gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(1,now+2);source.connect(gain);gain.connect(buses.music);source.start();musicNode={source,gain};});}
 export function trackFor(state){return state.scene==='dungeon'?(state.region==='citadel'?'citadel':'vault'):state.scene==='forest'?'forest':state.timeline?.era==='past'?'past':'hearthvale';}
 // Voiced dialogue; music ducks underneath and only one line plays at a time.
-export function voice(name){if(!name||!enabled||!ctx)return;load(`voice/${name}.mp3`).then(buf=>{if(!buf||!enabled)return;try{voiceNode?.stop();}catch{}const s=ctx.createBufferSource();s.buffer=buf;s.connect(buses.voice);const now=ctx.currentTime;buses.music.gain.setTargetAtTime(.14,now,.08);s.onended=()=>{if(voiceNode===s){voiceNode=null;buses.music.gain.setTargetAtTime(.42,ctx.currentTime,.4);}};voiceNode=s;s.start();});}
+// Resolves true when the line finishes, false when it cannot play or another line replaces it.
+export function voice(name){if(!name||!enabled||!ctx)return Promise.resolve(false);return load(`voice/${name}.mp3`).then(buf=>new Promise(done=>{if(!buf||!enabled)return done(false);stopVoice();const s=ctx.createBufferSource();s.buffer=buf;s.connect(buses.voice);const now=ctx.currentTime;buses.music.gain.setTargetAtTime(.14,now,.08);s.onended=()=>{if(voiceNode===s){voiceNode=null;buses.music.gain.setTargetAtTime(.42,ctx.currentTime,.4);done(true);}else done(false);};voiceNode=s;s.start();}));}
+export function stopVoice(){const s=voiceNode;if(!s)return;voiceNode=null;try{s.stop();}catch{}buses.music.gain.setTargetAtTime(.42,ctx.currentTime,.4);}
 // Original synthesized motifs: played only when an area's music file could not be loaded.
 const motifs={hearthvale:[261.63,329.63,392,440],past:[261.63,329.63,392,440],forest:[220,261.63,329.63,392],vault:[130.81,155.56,196,233.08],citadel:[130.81,155.56,196,233.08]};
 let nextNote=0,noteIndex=0;

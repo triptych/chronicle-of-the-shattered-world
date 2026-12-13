@@ -23,6 +23,7 @@ Open <http://localhost:8080>. Use a recent Chrome or Edge build with WebGPU enab
 - **J:** sword attack (combo), **H:** heavy, **K:** guard/parry, **T:** lock target
 - **G:** throw a Lumen Bomb (inside dungeons)
 - **F:** interact
+- **C:** the Chronicle (quest log)
 - **Esc:** pause
 
 **Phones and tablets** (touch screens get their own layout):
@@ -31,7 +32,7 @@ Open <http://localhost:8080>. Use a recent Chrome or Edge build with WebGPU enab
 - **Right thumb:** a four-way pad. Attack is the large gold button at the bottom, Guard at the top, Heavy on the
   left and Dodge on the right. Target and Bomb appear above the pad only inside dungeons.
 - **Interact:** tap the gold "✋" prompt that appears near something you can use (no F key needed).
-- **Menus:** the round icon buttons on the right open Inventory, Build, Journal and Leisure; ⏸ pauses.
+- **Menus:** the round icon buttons on the right open Quests (📜), Inventory, Build, Journal and Leisure; ⏸ pauses.
 - Tap the quest card to show or hide its details.
 
 ## Current playable slice (0.1.0)
@@ -50,7 +51,12 @@ Open <http://localhost:8080>. Use a recent Chrome or Edge build with WebGPU enab
 index.html             Application shell and HUD
 style.css              Responsive interface
 shaders/world.wgsl     Toon-lit WebGPU shader
-js/main.js             Game loop, input routing, quest progression
+js/main.js             Game loop, input routing, HUD and menus
+js/state.js            New-game state and save hydration
+js/quests.js           Main story and side quests: objectives, rewards, arrow routing
+js/quest-ui.js         The Chronicle (quest log)
+js/tutorial.js         Tallow's lessons and tips
+js/intro.js            Narrated storybook intro
 js/renderer.js         WebGPU device, world + model pipelines, culling and frame submission
 js/gltf.js             Binary glTF (GLB) parser and vertex interleaving
 js/skeleton.js         Clip sampling, pose blending and joint palettes
@@ -111,6 +117,22 @@ After restoring the waystone, travel to the western gate at (-29, 18) and press 
 
 See `docs/RELEASE-CANDIDATE.md` for the final milestone scope and outstanding validation. Talk to recruited residents with F outside their cottage. Standard gamepad: left stick move, right stick camera, A dodge, B attack, X heavy, Y interact, LB guard, RB target, LT lumen bomb, Start pause, Select inventory. Touch controls appear on touch-screen (coarse-pointer) devices; see Controls. Audio is optional in Pause. Autosave occurs every 30 gameplay seconds.
 
+## Intro, tutorial and quests (1.0.0-rc.4)
+
+- **Intro:** a new journey opens with a narrated five-panel storybook. Skip it with "Skip intro" or Esc; advance
+  with Next, a tap, Enter or →. Replay it from Pause.
+- **Tutorial:** Tallow, a brass clockwork moth, flutters around Rowan and teaches walking, the camera, running,
+  striking and heavy blows on a training dummy, dodging, guarding and then the shard hunt. Later she gives one-time
+  tips (using things, building, quests, guardians, lock-on, healing, evolution, bombs, photos, fishing). The text
+  matches your keyboard, touch screen or gamepad. Skip the lessons from the hint, or turn tips off in Pause.
+- **Quests:** five main-story chapters and 14 side quests from Tallow and the residents, with rewards. Open the
+  Chronicle with C (📜 on touch screens) to read them and choose which one to follow; the HUD card, a gold arrow at
+  the top of the screen and a gold beacon in the world lead the way, through the right gate or the waystone when
+  the goal is in another area or era.
+- The title screen offers "Continue the Chronicle" and "New journey" when a save exists (tap New journey twice
+  to confirm).
+- Fixed: with the camera turned, walking left and right (and diagonally) went the wrong way.
+
 ## Models, art and sound (1.0.0-rc.3)
 
 - Characters, enemies, cottages, trees and the waystone are Meshy models loaded from `assets/models/` while the title
@@ -122,7 +144,7 @@ See `docs/RELEASE-CANDIDATE.md` for the final milestone scope and outstanding va
 
 ## Testing and balance (1.0.0-rc.2)
 
-- `npm test` runs 97 Node tests. They include `tests/balance.test.js`, where a bot plays the vault and the Citadel
+- `npm test` runs 111 Node tests. They include `tests/balance.test.js`, where a bot plays the vault and the Citadel
   48 times across three skill levels and both weapon branches.
 - `npm run test:browser` loads the real game in headless Chromium with software WebGPU and drives every region,
   a fight, a death, every menu and a conversation, and fails if a model, image or sound fails to load. It needs Playwright with Chromium installed (`npm i -D playwright && npx playwright install chromium`).

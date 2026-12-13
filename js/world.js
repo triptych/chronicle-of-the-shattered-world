@@ -6,6 +6,7 @@ import {historian,grove} from './timeline.js';
 import {sceneSubjects} from './photography.js';
 import {buildingBounds} from './settlement.js';
 import {MeshBuilder} from './mesh.js';
+import {DUMMY} from './tutorial.js';
 const C={grass:[.34,.52,.34],grass2:[.43,.60,.38],path:[.57,.47,.34],stone:[.43,.48,.46],wood:[.39,.25,.16],roof:[.55,.27,.20],cream:[.82,.75,.57],leaf:[.20,.39,.27],leaf2:[.36,.52,.30],gold:[.88,.68,.29],blue:[.29,.52,.62],slime:[.43,.75,.57],dark:[.12,.19,.20],skin:[.83,.61,.44],cloth:[.25,.42,.58],crystal:[.40,.82,.89]};
 const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
 // `models` (optional) is a models.js InstanceList: when given, Meshy models replace the matching procedural shapes.
@@ -27,5 +28,13 @@ export function buildWorld(state,time,models=null){const m=new MeshBuilder(),p=s
     if(past){if(!residentModel(models,'aster',historian.x,historian.z,Math.PI,time,1.75))humanoid(m,{...historian,facing:Math.PI},time,{cloth:C.gold});m.box(grove.x,.1,grove.z,3,.2,3,C.wood);}
     if(state.timeline?.planted){const h=past?1:3;m.cylinder(grove.x,h/2,grove.z,.22,h,C.wood,8);m.sphere(grove.x,h,grove.z,past?.5:1.6,C.leaf2,9,6);}
   }
+  // Training dummy (tutorial): wobbles and flashes when struck.
+  if(!dungeon&&!past){const d=state.dummy||{},k=d.wobble||0,w=Math.sin(k*22)*k*.45,lit=(d.flash||0)>0,straw=lit?[1,.92,.62]:[.76,.63,.38];m.box(DUMMY.x,.06,DUMMY.z,.8,.12,.8,C.wood);m.cylinder(DUMMY.x,.75,DUMMY.z,.07,1.5,C.wood,6);m.cylinder(DUMMY.x+w*.5,1.08,DUMMY.z,.3,.78,straw,8);m.box(DUMMY.x+w*.6,1.3,DUMMY.z,1.35,.13,.13,C.wood);m.sphere(DUMMY.x+w,1.72,DUMMY.z,.24,straw,7,5);m.box(DUMMY.x+w*.5,1.08,DUMMY.z+.31,.34,.05,.02,C.roof);}
+  // Tallow, the brass moth guide, flutters around Rowan while a tutorial hint is up.
+  if(state.tallow){const a=time*1.3,x=p.x+Math.cos(a)*.95,z=p.z+Math.sin(a)*.95,y=2.05+Math.sin(time*3.1)*.14,f=.25+.75*Math.abs(Math.sin(time*24)),wing=[.98,.74,.32];m.sphere(x,y,z,.12,[.82,.62,.27],7,5);m.sphere(x,y+.12,z,.05,C.crystal,5,3);m.box(x,y+.03,z,.14+.46*f,.025,.2,wing);m.box(x,y+.03,z,.2,.025,.14+.46*f,wing);}
+  // Quest beacon: a slowly turning gold gem above the next objective.
+  if(state.marker){const b=Math.sin(time*2.4)*.16,{x,z}=state.marker;m.sphere(x,3.3+b,z,.38,C.gold,4,2);m.sphere(x,3.3+b,z,.16,C.crystal,4,2);}
   return m.buffer()}
+// Camera-relative movement: `forward` points from the camera toward Rowan (up the screen), `right` to the screen's right.
+export function cameraBasis(yaw){return {forward:[-Math.sin(yaw),-Math.cos(yaw)],right:[Math.cos(yaw),-Math.sin(yaw)]};}
 export function getCamera(state){const p=state.player,a=state.camera.yaw,d=state.camera.distance;const eye=[p.x+Math.sin(a)*d,p.y+5.1+Math.sin(state.camera.pitch)*2,p.z+Math.cos(a)*d];return{eye,target:[p.x,.8,p.z]}}
