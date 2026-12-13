@@ -1,7 +1,8 @@
 import {available,nearPond,cast} from './leisure.js';
-import {grant,spend} from './progression.js';
+import {grant,spend,healReady} from './progression.js';
+import {PLAYER} from './data/content.js';
 export function berryMeal(s){if(!available(s)||(s.inventory.items.moonberry||0)<2)return false;s.inventory.items.moonberry-=2;grant(s.inventory,'berry_tart');return true;}
-export function eatTart(s){if(!s.inventory.items.berry_tart||s.player.hp>=s.player.maxHp)return false;s.inventory.items.berry_tart--;s.player.hp=Math.min(s.player.maxHp,s.player.hp+65);return true;}
+export function eatTart(s){if(!s.inventory.items.berry_tart||s.player.hp>=s.player.maxHp||!healReady(s.player,s.time))return false;s.inventory.items.berry_tart--;s.player.hp=Math.min(s.player.maxHp,s.player.hp+65);if(s.time!==undefined)s.player.nextHeal=s.time+PLAYER.healCooldown;return true;}
 export function refineOre(s){if(!available(s)||!s.settlement.residents.some(r=>r.id==='tobin')||!s.settlement.buildings.some(b=>b.type==='workshop'))return false;if(!spend(s.inventory,{stone:3,essence:1}))return false;grant(s.inventory,'ore',2);return true;}
 export function fishingScore(ms){return Math.abs(ms-1200)<=300;}
 export function fishingChallenge(s,root,refresh){if(!available(s)||!nearPond(s)||s.time<s.leisure.nextCast)return;const start=performance.now();const b=document.createElement('button');b.textContent='Reel in when the marker reaches the center';const meter=document.createElement('progress');meter.max=2400;root.replaceChildren(meter,b);let frame;const tick=()=>{const elapsed=performance.now()-start;meter.value=Math.min(elapsed,2400);if(!root.contains(b)||root.closest('[hidden]')){refresh();return;}if(elapsed>=2400){s.leisure.nextCast=s.time+3;refresh();return;}frame=requestAnimationFrame(tick);};b.onclick=()=>{cancelAnimationFrame(frame);if(fishingScore(performance.now()-start))cast(s);else s.leisure.nextCast=s.time+3;refresh();};tick();}
