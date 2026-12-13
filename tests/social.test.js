@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {hydrateSocial,converse} from '../js/social.js';
+const make=()=>({scene:'village',timeline:{era:'present'},player:{x:11,z:8.65},settlement:{residents:[{id:'mira',homeId:'a'}],buildings:[{id:'a',x:0,z:0,w:2,h:2}]},social:hydrateSocial(),inventory:{coins:0,items:{sunroot:2},materials:{essence:0}}});
+test('lore and quest rewards are one-time',()=>{const s=make();converse(s,'mira','story');converse(s,'mira','story');assert.equal(s.social.friends.mira,1);converse(s,'mira','help');converse(s,'mira','help');assert.equal(s.inventory.coins,30);assert.equal(s.inventory.items.sunroot,0);assert.equal(s.social.friends.mira,3);});
+test('remote conversations cannot award rewards',()=>{const s=make();s.player.x=0;converse(s,'mira','help');assert.equal(s.inventory.coins,0);});

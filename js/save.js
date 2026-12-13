@@ -1,0 +1,4 @@
+import {snapshotVault} from './dungeon.js';
+const KEY='chronicle-shattered-world-save-v1';
+export function saveGame(state){try{localStorage.setItem(KEY,JSON.stringify({version:1,social:state.social,forest:state.forest,citadel:state.scene==='dungeon'&&state.region==='citadel'?{...state.citadel,...snapshotVault({...state,vaultProgress:state.citadel})}:state.citadel,leisure:state.leisure,timeline:state.timeline,fieldbook:state.fieldbook,settlement:state.settlement,time:state.time,player:state.player,world:state.world,quest:state.quest,inventory:state.inventory,scene:state.scene,pickups:state.scene!=='village'?state.villagePickups:state.pickups,vaultProgress:state.scene==='dungeon'&&state.region!=='citadel'?snapshotVault(state):state.vaultProgress}));return true}catch{return false}}
+export function loadGame(){try{const s=JSON.parse(localStorage.getItem(KEY));return s?.version===1?s:null}catch{return null}}

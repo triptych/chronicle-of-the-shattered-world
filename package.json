@@ -1,0 +1,10 @@
+{
+  "name": "chronicle-of-the-shattered-world",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "python serve.py",
+    "test": "node --test tests/*.test.js"
+  }
+}

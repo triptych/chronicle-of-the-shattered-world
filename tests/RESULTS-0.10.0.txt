@@ -1,0 +1,314 @@
+
+> chronicle-of-the-shattered-world@0.10.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: gate requires restored grove
+ok 1 - gate requires restored grove
+  ---
+  duration_ms: 0.962337
+  type: 'test'
+  ...
+# Subtest: citadel has distinct enemies and boss
+ok 2 - citadel has distinct enemies and boss
+  ---
+  duration_ms: 6.362347
+  type: 'test'
+  ...
+# Subtest: defeated enemies persist
+ok 3 - defeated enemies persist
+  ---
+  duration_ms: 2.462924
+  type: 'test'
+  ...
+# Subtest: boss phases change at thirds
+ok 4 - boss phases change at thirds
+  ---
+  duration_ms: 0.816177
+  type: 'test'
+  ...
+# Subtest: boss respects invulnerability
+ok 5 - boss respects invulnerability
+  ---
+  duration_ms: 0.177217
+  type: 'test'
+  ...
+# Subtest: ending reward is one time
+ok 6 - ending reward is one time
+  ---
+  duration_ms: 0.152439
+  type: 'test'
+  ...
+# Subtest: vault is deterministic and all rooms are connected by tiles across 100 seeds
+ok 7 - vault is deterministic and all rooms are connected by tiles across 100 seeds
+  ---
+  duration_ms: 253.513717
+  type: 'test'
+  ...
+# Subtest: collision stops long movements through exterior walls
+ok 8 - collision stops long movements through exterior walls
+  ---
+  duration_ms: 1.488288
+  type: 'test'
+  ...
+# Subtest: defeated enemies and collected treasure persist after re-entry
+ok 9 - defeated enemies and collected treasure persist after re-entry
+  ---
+  duration_ms: 1.014766
+  type: 'test'
+  ...
+# Subtest: legacy saves migrate numeric materials
+ok 10 - legacy saves migrate numeric materials
+  ---
+  duration_ms: 0.752691
+  type: 'test'
+  ...
+# Subtest: seven guardian rewards allow both evolution tiers
+ok 11 - seven guardian rewards allow both evolution tiers
+  ---
+  duration_ms: 0.513252
+  type: 'test'
+  ...
+# Subtest: broth consumes one item and clamps health
+ok 12 - broth consumes one item and clamps health
+  ---
+  duration_ms: 0.17279
+  type: 'test'
+  ...
+# Subtest: equipment selects exactly one weapon
+ok 13 - equipment selects exactly one weapon
+  ---
+  duration_ms: 0.269445
+  type: 'test'
+  ...
+# Subtest: inventory survives JSON save roundtrip
+ok 14 - inventory survives JSON save roundtrip
+  ---
+  duration_ms: 0.785371
+  type: 'test'
+  ...
+# Subtest: fishing cooldown and collection
+ok 15 - fishing cooldown and collection
+  ---
+  duration_ms: 0.862907
+  type: 'test'
+  ...
+# Subtest: fishing location and era
+ok 16 - fishing location and era
+  ---
+  duration_ms: 0.158729
+  type: 'test'
+  ...
+# Subtest: planting costs and harvest timing
+ok 17 - planting costs and harvest timing
+  ---
+  duration_ms: 0.221272
+  type: 'test'
+  ...
+# Subtest: cooking consumes ingredients once
+ok 18 - cooking consumes ingredients once
+  ---
+  duration_ms: 0.220912
+  type: 'test'
+  ...
+# Subtest: leisure survives JSON roundtrip
+ok 19 - leisure survives JSON roundtrip
+  ---
+  duration_ms: 0.66484
+  type: 'test'
+  ...
+# Subtest: four distinct scene atmospheres
+ok 20 - four distinct scene atmospheres
+  ---
+  duration_ms: 0.790008
+  type: 'test'
+  ...
+# Subtest: uniform matches 144 byte WGSL layout
+ok 21 - uniform matches 144 byte WGSL layout
+  ---
+  duration_ms: 0.647845
+  type: 'test'
+  ...
+# Subtest: WebGPU projection maps near and far to zero and one
+ok 22 - WebGPU projection maps near and far to zero and one
+  ---
+  duration_ms: 0.162404
+  type: 'test'
+  ...
+# Subtest: roof and contact disc produce finite vertices and upward surfaces
+ok 23 - roof and contact disc produce finite vertices and upward surfaces
+  ---
+  duration_ms: 0.752742
+  type: 'test'
+  ...
+# Subtest: records nearby subject and counts duplicates
+ok 24 - records nearby subject and counts duplicates
+  ---
+  duration_ms: 1.149349
+  type: 'test'
+  ...
+# Subtest: rejects distant subjects
+ok 25 - rejects distant subjects
+  ---
+  duration_ms: 0.289014
+  type: 'test'
+  ...
+# Subtest: lens extends discovery radius
+ok 26 - lens extends discovery radius
+  ---
+  duration_ms: 0.17315
+  type: 'test'
+  ...
+# Subtest: invention requires workshop and inspiration
+ok 27 - invention requires workshop and inspiration
+  ---
+  duration_ms: 0.465259
+  type: 'test'
+  ...
+# Subtest: rootfinder has cooldown and grants resources
+ok 28 - rootfinder has cooldown and grants resources
+  ---
+  duration_ms: 0.302855
+  type: 'test'
+  ...
+# Subtest: starter grant once
+ok 29 - starter grant once
+  ---
+  duration_ms: 1.22323
+  type: 'test'
+  ...
+# Subtest: housing capacity
+ok 30 - housing capacity
+  ---
+  duration_ms: 0.548405
+  type: 'test'
+  ...
+# Subtest: garden production requires resident and cooldown
+ok 31 - garden production requires resident and cooldown
+  ---
+  duration_ms: 0.308213
+  type: 'test'
+  ...
+# Subtest: building collision
+ok 32 - building collision
+  ---
+  duration_ms: 0.821315
+  type: 'test'
+  ...
+# Subtest: settlement roundtrip
+ok 33 - settlement roundtrip
+  ---
+  duration_ms: 0.393532
+  type: 'test'
+  ...
+# Subtest: dungeon generation is deterministic for a seed
+ok 34 - dungeon generation is deterministic for a seed
+  ---
+  duration_ms: 2.16137
+  type: 'test'
+  ...
+# Subtest: melee attacks choose the nearest living enemy in range
+ok 35 - melee attacks choose the nearest living enemy in range
+  ---
+  duration_ms: 0.402686
+  type: 'test'
+  ...
+# Subtest: a defeated enemy cannot be attacked again
+ok 36 - a defeated enemy cannot be attacked again
+  ---
+  duration_ms: 0.177136
+  type: 'test'
+  ...
+# Subtest: settlement restoration consumes three shards exactly once
+ok 37 - settlement restoration consumes three shards exactly once
+  ---
+  duration_ms: 0.191098
+  type: 'test'
+  ...
+# Subtest: enemy attacks obey cooldown and player health is clamped at zero
+ok 38 - enemy attacks obey cooldown and player health is clamped at zero
+  ---
+  duration_ms: 0.366061
+  type: 'test'
+  ...
+# Subtest: weapon evolution checks XP, branch and material costs
+ok 39 - weapon evolution checks XP, branch and material costs
+  ---
+  duration_ms: 0.335013
+  type: 'test'
+  ...
+# Subtest: crafting consumes materials and grants the recipe output
+ok 40 - crafting consumes materials and grants the recipe output
+  ---
+  duration_ms: 0.27227
+  type: 'test'
+  ...
+# Subtest: settlement placement enforces bounds, overlap and costs
+ok 41 - settlement placement enforces bounds, overlap and costs
+  ---
+  duration_ms: 0.439321
+  type: 'test'
+  ...
+# Subtest: photography unlocks inventions and fishing is deterministic
+ok 42 - photography unlocks inventions and fishing is deterministic
+  ---
+  duration_ms: 0.876528
+  type: 'test'
+  ...
+# Subtest: invulnerability prevents simultaneous enemy damage
+ok 43 - invulnerability prevents simultaneous enemy damage
+  ---
+  duration_ms: 0.489446
+  type: 'test'
+  ...
+# Subtest: memory reward is granted only once and requires defeated enemies
+ok 44 - memory reward is granted only once and requires defeated enemies
+  ---
+  duration_ms: 0.272249
+  type: 'test'
+  ...
+# Subtest: dodge costs stamina, grants protection and uses normalized movement
+ok 45 - dodge costs stamina, grants protection and uses normalized movement
+  ---
+  duration_ms: 0.172519
+  type: 'test'
+  ...
+# Subtest: portal requires recovered memory
+ok 46 - portal requires recovered memory
+  ---
+  duration_ms: 1.195958
+  type: 'test'
+  ...
+# Subtest: portal travels both directions
+ok 47 - portal travels both directions
+  ---
+  duration_ms: 0.204948
+  type: 'test'
+  ...
+# Subtest: planting requires historian
+ok 48 - planting requires historian
+  ---
+  duration_ms: 0.214112
+  type: 'test'
+  ...
+# Subtest: historical action unlocks present reward once
+ok 49 - historical action unlocks present reward once
+  ---
+  duration_ms: 0.342596
+  type: 'test'
+  ...
+# Subtest: timeline survives JSON roundtrip
+ok 50 - timeline survives JSON roundtrip
+  ---
+  duration_ms: 0.886112
+  type: 'test'
+  ...
+1..50
+# tests 50
+# suites 0
+# pass 50
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 816.984832

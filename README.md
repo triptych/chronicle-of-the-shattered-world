@@ -1,0 +1,96 @@
+# Chronicle of the Shattered World
+
+An original third-person action-adventure RPG built with vanilla JavaScript, WebGPU and WGSL. It takes inspiration from the broad design ambitions of classic world-restoration action RPGs, while using original characters, locations, story, systems and visual assets.
+
+## Run locally
+
+WebGPU requires a secure context. `localhost` is considered secure by modern browsers.
+
+```bash
+python -m http.server 8080
+```
+
+Open <http://localhost:8080>. Use a recent Chrome or Edge build with WebGPU enabled and hardware acceleration on.
+
+## Controls
+
+- **WASD / arrows:** move
+- **Mouse drag:** orbit camera
+- **Q / E:** rotate camera (E interacts when pressed from the keyboard; use F for interaction while moving)
+- **Mouse wheel:** camera distance
+- **Space:** dodge burst
+- **Shift:** run
+- **J:** sword attack
+- **F:** interact
+- **Esc:** pause
+
+## Current playable slice (0.1.0)
+
+- Custom WebGPU renderer and WGSL toon-lit material.
+- Procedural low-poly village scene and a generated memory-vault room layout.
+- Third-person movement and orbit camera.
+- Basic melee combat, three guardian enemies, pickups, health and defeat recovery.
+- Three-shard quest, waystone restoration gate and dungeon progression.
+- Local save/load using `localStorage`.
+- Tested simulation foundations for weapon evolution, material crafting, settlement placement, resident recruitment, photography-driven inventions and seeded fishing. These systems are implemented as reusable modules but are not yet exposed through the in-game menus.
+
+## Project structure
+
+```text
+index.html             Application shell and HUD
+style.css              Responsive interface
+shaders/world.wgsl     Toon-lit WebGPU shader
+js/main.js             Game loop, input routing, quest progression
+js/renderer.js         WebGPU device, pipeline, depth and frame submission
+js/world.js            Procedural scene assembly and camera placement
+js/mesh.js             Small procedural triangle/primitive builder
+js/input.js            Keyboard and pointer input
+js/math.js             Minimal vector and matrix helpers
+js/systems.js          Dungeon generation, combat and settlement rules
+js/progression.js      Inventory, crafting and weapon evolution
+js/settlement.js       Grid placement and resident recruitment
+js/fieldwork.js        Photography, invention unlocks and fishing
+js/data/content.js    Data-driven materials, weapons, recipes and content
+js/save.js             Versioned local persistence
+docs/                  Design and engineering documentation
+tests/                 Browser/manual verification checklist
+```
+
+## Engineering principles
+
+- No game framework and no runtime engine dependency.
+- Simulation state is plain data and remains separate from rendering.
+- All geometry in this slice is generated procedurally; no copyrighted game assets are used.
+- WebGPU is the primary renderer. A WebGL fallback is intentionally not included in the first milestone.
+- Keep features modular and testable as the project grows.
+
+## Version 0.4.0
+Press I to open the inventory. Guardians award weapon XP and materials. Evolve weapons and craft healing broth from the inventory. See docs/MILESTONE-03.md for limitations.
+
+### Settlement (0.5.0)
+After restoring the waystone, press B in Hearthvale to build and recruit residents. See docs/MILESTONE-04.md.
+
+### Photography (0.6.0)
+Press P to record nearby subjects and invent gadgets after recruiting Tobin and building a workshop.
+
+### Time travel (0.7.0)
+Recover the Memory Vault memory, return to Hearthvale and press F at the waystone (0,17). In the past, speak to Aster (8,12), then plant the seed at the grove (-10,10). Return through the waystone and harvest the grown tree for a one-time reward. Construction and photography are unavailable in the past.
+
+### Leisure (0.9.0)
+Press L in restored present-day Hearthvale. Fish at the pond (23,14), plant crops after recruiting Mira and building a garden, and cook healing broth. See docs/MILESTONE-07.md.
+
+### v0.10.0 visual upgrade
+Present Hearthvale, historical Hearthvale, the Memory Vault and Clockwork Citadel now use distinct atmospheric palettes. Pitched roofs and contact-shadow discs enrich the existing procedural geometry. Rendering uses tinted three-band lighting, rim highlights and camera-relative fog. These are stylized approximations, not dynamic shadow maps.
+
+### v0.11.0 — Characters Come Alive
+Character poses follow actual movement, with idle, walking/running, attack and dodge visuals. Recruited residents appear outside their cottages. No external model assets are required.
+
+### Advanced combat (0.12.0)
+J combo, H heavy, K guard/parry, T target toggle. See docs/MILESTONE-11.md.
+
+## v0.13.0 — Whisperwood Forest
+After restoring the waystone, travel to the western gate at (-29, 18) and press F. Follow the regional minimap to three renewable gathering sites and two magical landmarks. Activate both landmarks to unlock the northern chest. Press P near the rune or bloom to record photographs. Return via the southern trail. Saves preserve discoveries and cooldowns, but reload in Hearthvale.
+
+## 1.0 release candidate
+
+See `docs/RELEASE-CANDIDATE.md` for the final milestone scope and outstanding validation. Talk to recruited residents with F outside their cottage. Standard gamepad: left stick move, right stick camera, A dodge, B attack, X heavy, Y interact, LB guard, RB target, Start pause, Select inventory. Touch controls appear on coarse-pointer devices. Audio is optional in Pause. Autosave occurs every 30 gameplay seconds.

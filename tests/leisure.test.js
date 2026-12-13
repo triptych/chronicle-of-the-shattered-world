@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {hydrateLeisure,cast,plant,harvest,cook} from '../js/leisure.js';import {hydrateInventory} from '../js/progression.js';
+const fresh=()=>({scene:'village',timeline:{era:'present'},world:{restored:true},player:{x:23,z:14},time:0,inventory:hydrateInventory({coins:10}),leisure:hydrateLeisure(),settlement:{buildings:[{type:'garden'}],residents:[{id:'mira'}]}});
+test('fishing cooldown and collection',()=>{const s=fresh();assert.equal(cast(s,()=>0).id,'silverfin');assert.equal(cast(s),null);assert.equal(s.leisure.collection.silverfin,1);s.time=12;assert.ok(cast(s,()=>.99));});
+test('fishing location and era',()=>{const s=fresh();s.player.x=0;assert.equal(cast(s),null);s.player.x=23;s.timeline.era='past';assert.equal(cast(s),null);});
+test('planting costs and harvest timing',()=>{const s=fresh();assert.ok(plant(s,0,'sunroot'));assert.equal(s.inventory.coins,8);assert.equal(plant(s,0,'moonberry'),false);assert.equal(harvest(s,0),false);s.time=45;assert.ok(harvest(s,0));assert.equal(s.inventory.items.sunroot,2);});
+test('cooking consumes ingredients once',()=>{const s=fresh();s.inventory.items={sunroot:1,silverfin:1};assert.ok(cook(s));assert.equal(s.inventory.items.sunroot_broth,1);assert.equal(cook(s),false);});
+test('leisure survives JSON roundtrip',()=>{const s=fresh();plant(s,1,'moonberry');cast(s,()=>0);assert.deepEqual(hydrateLeisure(JSON.parse(JSON.stringify(s.leisure))),s.leisure);});
