@@ -112,8 +112,37 @@ const scenarios = [
     errs.forEach(e => console.log('   ' + e));
     await page.close();
   }
+  // Touch: on a phone-sized touch screen, walk with the analog stick until the waystone prompt appears,
+  // check it is a tappable button without keyboard hints, then tap it.
+  for (const [orientation, viewport] of [['portrait', { width: 390, height: 844 }], ['landscape', { width: 844, height: 390 }]]) {
+    const ctx = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
+    const page = await ctx.newPage(), errs = [];
+    page.on('console', m => { if (['error', 'warning'].includes(m.type()) && !/favicon|external Instance/.test(m.text() + m.location().url)) errs.push(`[${m.type()}] ${m.text()}`); });
+    page.on('pageerror', e => errs.push(`[pageerror] ${e.message}`));
+    await page.addInitScript(save => { localStorage.clear(); localStorage.setItem('chronicle-shattered-world-save-v1', save); }, JSON.stringify(base({ player: { x: 0, z: 22 } })));
+    await page.goto(URL_);
+    await page.tap('#start-button');
+    await page.waitForFunction(() => window.__models, null, { timeout: 60000 }).catch(() => errs.push('Meshy models never finished loading'));
+    const layout = await page.evaluate(() => ({ stick: !!document.getElementById('touch-stick')?.offsetWidth, hints: [...document.querySelectorAll('.key-hint')].some(e => e.offsetWidth), keys: document.querySelector('.hud-bottom').offsetWidth }));
+    if (!layout.stick || layout.hints || layout.keys) errs.push(`touch layout wrong ${JSON.stringify(layout)}`);
+    const b = await (await page.$('#touch-stick')).boundingBox(), cx = b.x + b.width / 2, cy = b.y + b.height / 2, cdp = await ctx.newCDPSession(page);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: cx, y: cy, id: 1 }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: cx, y: cy - 40, id: 1 }] });
+    let prompt = '';
+    for (let i = 0; i < 100 && !prompt; i++) { await page.waitForTimeout(100); prompt = await page.$eval('#interaction', e => e.hidden ? '' : e.textContent); }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    if (!/^✋ Examine the waystone$/.test(prompt)) errs.push(`prompt was "${prompt}"`);
+    else { await page.tap('#interaction'); await page.waitForTimeout(600); }
+    const toast = await page.$eval('#toast', e => e.textContent);
+    if (toast !== 'The village lanterns are glowing again.') errs.push(`tap gave "${toast}"`);
+    await page.screenshot({ path: `${OUT}/touch-${orientation}.png` });
+    if (errs.length) failures++;
+    console.log(`${errs.length ? 'FAIL' : 'PASS'} touch-${orientation} prompt="${prompt}" toast="${toast}"`);
+    errs.forEach(e => console.log('   ' + e));
+    await ctx.close();
+  }
   await browser.close();
   server.close();
-  console.log(failures ? `${failures} scenario(s) failed` : `all ${scenarios.length} scenarios passed`);
+  console.log(failures ? `${failures} scenario(s) failed` : `all ${scenarios.length + 2} scenarios passed`);
   process.exitCode = failures ? 1 : 0;
 })();

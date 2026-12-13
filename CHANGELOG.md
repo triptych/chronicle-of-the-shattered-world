@@ -126,4 +126,12 @@
     enemy animation, the skinned sword swing, and that every sound cue, track, voiced line and image exists.
   - `npm run test:browser` now waits for the models to load and fails on any asset load warning. It adds a scenario
     that talks to Mira, and scales its timings to the measured frame rate.
-
+- Mobile controls redesigned.
+  - An analog stick on the left replaces the arrow buttons, and pushing it to the edge runs.
+  - The actions sit in a four-way pad on the right: Attack at the bottom (large, gold), Guard at the top, Heavy on
+    the left and Dodge on the right. Target and Bomb appear only inside dungeons.
+  - Touch screens never ask you to "press F": prompts become a gold "✋" button you tap to interact, and key hints
+    such as "(I)" are hidden from buttons and messages.
+  - The menu buttons become round icons in a column (portrait) or a row (landscape). The quest card collapses to
+    its title; tap it to expand.
+  - The browser test drives the stick and taps the prompt on a phone in portrait and in landscape.

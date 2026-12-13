@@ -10,7 +10,41 @@
 
 #leisure-button{position:absolute;bottom:220px;right:20px;pointer-events:auto}
 #touch-controls{display:none}button:focus-visible{outline:2px solid #ffe39a;outline-offset:3px}#toast{max-width:90vw;white-space:normal;text-align:center} .screen{z-index:5}.inventory-card{overscroll-behavior:contain}#pause-screen label{display:block;margin:12px 0}#pause-screen button{margin:6px 0}progress{width:100%;accent-color:var(--gold)}
-@media(pointer:coarse){#touch-controls{display:flex;position:absolute;bottom:12px;left:10px;right:10px;justify-content:space-between;pointer-events:none;gap:12px}.touch-move,.touch-action{display:grid;grid-template-columns:repeat(2,minmax(48px,1fr));gap:5px;pointer-events:auto}.touch-move button,.touch-action button{touch-action:none;min-height:42px;background:#142b30cc;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px}.hud-bottom{display:none}#interaction{bottom:155px}#pause-button{bottom:auto;top:65px}#inventory-button,#settlement-button,#photo-button,#leisure-button{right:10px;font-size:11px;padding:6px;bottom:auto}#inventory-button{top:115px}#settlement-button{top:150px}#photo-button{top:185px}#leisure-button{top:220px}#vault-map{top:255px;width:80px;height:113px}#quest-card{max-width:52vw}#game-shell{min-height:0}}
+.btn-icon{display:none}
+/* Touch layout (phones and tablets): analog stick on the left, a four-way action diamond on the right,
+   contextual prompts become tappable buttons, and keyboard hints are hidden. */
+@media(pointer:coarse){
+.key-hint,.hud-bottom{display:none}
+#touch-controls{display:block;position:absolute;left:0;right:0;bottom:0;height:0;pointer-events:none}
+#touch-stick{position:absolute;left:calc(18px + env(safe-area-inset-left));bottom:calc(22px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:radial-gradient(circle,#ffffff12 0 36%,#142b30a8 37%);border:2px solid var(--line);pointer-events:auto;touch-action:none}
+.stick-knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:linear-gradient(145deg,#e8c77d,#b98a48);box-shadow:0 4px 12px #0008;transition:transform .12s ease-out}
+#touch-stick.active .stick-knob{transition:none}
+.touch-pad{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:190px;height:190px;pointer-events:none}
+.touch-pad button,.touch-extra button{pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;background:#142b30d9;color:var(--ink);border:1px solid var(--line);font-weight:700;padding:0}
+.touch-pad button{position:absolute;width:62px;height:62px;border-radius:50%;font-size:12px}
+.pad-top{left:64px;top:0}.pad-left{left:0;top:62px}.pad-right{left:128px;top:62px}
+.touch-pad .pad-bottom{left:58px;top:116px;width:74px;height:74px;font-size:14px;background:linear-gradient(145deg,#e8c77d,#c99a50);color:#17272a;border:0;box-shadow:0 4px 0 #8c6536}
+.touch-pad button.held,.touch-extra button.held{filter:brightness(1.4);transform:scale(.94)}
+.touch-extra{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:calc(214px + env(safe-area-inset-bottom));display:none;gap:8px}
+body[data-scene=dungeon] .touch-extra{display:flex}
+.touch-extra button{min-height:40px;padding:0 16px;border-radius:20px;font-size:12px}
+#interaction{pointer-events:auto;cursor:pointer;bottom:calc(272px + env(safe-area-inset-bottom));padding:12px 20px;font-size:15px;font-weight:700;background:linear-gradient(120deg,#e8c77d,#c99a50);color:#17272a;border:0;border-radius:24px;box-shadow:0 4px 0 #8c6536;max-width:calc(100% - 40px);text-align:center;white-space:normal}
+#interaction:active{transform:translateX(-50%) translateY(2px);box-shadow:0 2px 0 #8c6536}
+#quest-card{pointer-events:auto;cursor:pointer;left:10px;top:94px;width:auto;max-width:min(230px,52vw);padding:9px 12px}
+#quest-card strong{font-size:14px;margin:3px 0 0}#quest-card p{display:none;margin-top:6px}#quest-card.open p{display:block}
+#quest-card::after{content:'▾';position:absolute;right:10px;top:8px;color:var(--gold);font-size:11px}#quest-card.open::after{content:'▴'}
+#pause-button,#inventory-button,#settlement-button,#photo-button,#leisure-button{position:absolute;width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:19px;top:62px;bottom:auto;right:10px;margin:0;pointer-events:auto;background:var(--panel);border:1px solid var(--line)}
+.btn-icon{display:inline}.btn-label{display:none}
+#leisure-button{top:112px}#photo-button{top:162px}#settlement-button{top:212px}#inventory-button{top:262px}
+#vault-map{top:320px;right:10px;width:80px;height:113px}
+#toast{max-width:calc(100% - 130px);font-size:15px}
+#game-shell{min-height:0}
+@media(orientation:landscape){
+ #leisure-button{top:62px;right:60px}#photo-button{top:62px;right:110px}#settlement-button{top:62px;right:160px}#inventory-button{top:62px;right:210px}
+ #interaction{bottom:calc(26px + env(safe-area-inset-bottom));max-width:calc(100% - 420px)}
+ #toast{top:64px;max-width:calc(100% - 540px);min-width:200px}
+ #vault-map{top:156px;left:10px;right:auto;width:56px;height:78px}
+}}
 
 /* Generated art: title backdrop and character portraits (assets/art). */
 #title-screen{place-items:center start;padding-left:clamp(20px,6vw,90px);background:linear-gradient(90deg,rgba(8,19,24,.78),rgba(8,19,24,.35) 45%,rgba(8,19,24,0) 70%),linear-gradient(0deg,rgba(8,19,24,.4),transparent 40%),url(assets/art/title.webp) center/cover no-repeat,#172b32}

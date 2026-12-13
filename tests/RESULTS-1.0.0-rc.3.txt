@@ -5,15 +5,17 @@ npm test:
 # pass 97
 # fail 0
 
-npm run test:browser (headless Chromium, SwiftShader WebGPU):
-PASS fresh-village fps=16 floor=Hearthvale hp=100 / 100 coins=0 quest="A Light in the Ruins" colours=291
-PASS vault fps=17 floor=Memory Vault hp=100 / 100 coins=50 quest="A Door Beneath the Hill" colours=36
-PASS vault-fight fps=23 floor=Memory Vault hp=100 / 100 coins=72 quest="A Door Beneath the Hill" colours=37
-PASS forest fps=16 floor=Whisperwood Forest hp=100 / 100 coins=50 quest="A Door Beneath the Hill" colours=120
-PASS past fps=16 floor=Hearthvale — Past hp=100 / 100 coins=50 quest="Echoes of Yesterday" colours=222
-PASS citadel fps=17 floor=Clockwork Citadel hp=100 / 100 coins=50 quest="The Shattered Sky" colours=41
-PASS death fps=20 floor=Hearthvale hp=100 / 100 coins=50 quest="A Door Beneath the Hill" colours=301
-PASS regen fps=16 floor=Hearthvale hp=73 / 100 coins=50 quest="A Door Beneath the Hill" colours=301
-PASS menus fps=11 floor=Hearthvale hp=100 / 100 coins=50 quest="A Door Beneath the Hill" colours=276
-PASS social fps=15 floor=Hearthvale hp=100 / 100 coins=50 quest="A Door Beneath the Hill" colours=336
-all 10 scenarios passed
+npm run test:browser (headless Chromium, SwiftShader WebGPU; touch scenarios emulate a phone):
+PASS fresh-village fps=10 floor=Hearthvale hp=100 / 100 coins=0 quest="A Light in the Ruins" colours=283
+PASS vault fps=19 floor=Memory Vault hp=100 / 100 coins=50 quest="A Door Beneath the Hill" colours=38
+PASS vault-fight fps=23 floor=Memory Vault hp=100 / 100 coins=72 quest="A Door Beneath the Hill" colours=38
+PASS forest fps=18 floor=Whisperwood Forest hp=100 / 100 coins=50 quest="A Door Beneath the Hill" colours=117
+PASS past fps=15 floor=Hearthvale — Past hp=100 / 100 coins=50 quest="Echoes of Yesterday" colours=222
+PASS citadel fps=20 floor=Clockwork Citadel hp=100 / 100 coins=50 quest="The Shattered Sky" colours=38
+PASS death fps=25 floor=Hearthvale hp=100 / 100 coins=50 quest="A Door Beneath the Hill" colours=301
+PASS regen fps=18 floor=Hearthvale hp=76 / 100 coins=50 quest="A Door Beneath the Hill" colours=301
+PASS menus fps=15 floor=Hearthvale hp=100 / 100 coins=50 quest="A Door Beneath the Hill" colours=277
+PASS social fps=16 floor=Hearthvale hp=100 / 100 coins=50 quest="A Door Beneath the Hill" colours=335
+PASS touch-portrait prompt="✋ Examine the waystone" toast="The village lanterns are glowing again."
+PASS touch-landscape prompt="✋ Examine the waystone" toast="The village lanterns are glowing again."
+all 12 scenarios passed

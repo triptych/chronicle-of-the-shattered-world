@@ -25,6 +25,15 @@ Open <http://localhost:8080>. Use a recent Chrome or Edge build with WebGPU enab
 - **F:** interact
 - **Esc:** pause
 
+**Phones and tablets** (touch screens get their own layout):
+
+- **Left thumb:** drag the analog stick to move; push it to the edge to run.
+- **Right thumb:** a four-way pad. Attack is the large gold button at the bottom, Guard at the top, Heavy on the
+  left and Dodge on the right. Target and Bomb appear above the pad only inside dungeons.
+- **Interact:** tap the gold "✋" prompt that appears near something you can use (no F key needed).
+- **Menus:** the round icon buttons on the right open Inventory, Build, Journal and Leisure; ⏸ pauses.
+- Tap the quest card to show or hide its details.
+
 ## Current playable slice (0.1.0)
 
 - Custom WebGPU renderer and WGSL toon-lit material.
@@ -100,7 +109,7 @@ After restoring the waystone, travel to the western gate at (-29, 18) and press 
 
 ## 1.0 release candidate
 
-See `docs/RELEASE-CANDIDATE.md` for the final milestone scope and outstanding validation. Talk to recruited residents with F outside their cottage. Standard gamepad: left stick move, right stick camera, A dodge, B attack, X heavy, Y interact, LB guard, RB target, LT lumen bomb, Start pause, Select inventory. Touch controls appear on coarse-pointer devices. Audio is optional in Pause. Autosave occurs every 30 gameplay seconds.
+See `docs/RELEASE-CANDIDATE.md` for the final milestone scope and outstanding validation. Talk to recruited residents with F outside their cottage. Standard gamepad: left stick move, right stick camera, A dodge, B attack, X heavy, Y interact, LB guard, RB target, LT lumen bomb, Start pause, Select inventory. Touch controls appear on touch-screen (coarse-pointer) devices; see Controls. Audio is optional in Pause. Autosave occurs every 30 gameplay seconds.
 
 ## Models, art and sound (1.0.0-rc.3)
 
