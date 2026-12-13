@@ -97,3 +97,33 @@
   HP showed fractions; missing favicon 404.
 - Kill messages name the enemy, and the game now says when your weapon can evolve.
 - 89 automated tests (was 72), including a 48-run campaign balance suite and a start-to-finish story test.
+
+## 1.0.0-rc.3 — Models, art, music and voices
+- Characters, enemies and landmarks are now textured 3D models made with Meshy (`assets/models/`, about 6.8 MB).
+  - Rowan, the guardians and warden, sentinels, the Architect, Mira and Elowen are rigged. They walk and run
+    with clips advanced by distance travelled, so feet don't slide.
+  - Rowan's sword swing and the enemies' wind-ups are layered on the right arm.
+  - Rowan's blade is still drawn procedurally, held in the rigged hand.
+  - Tobin and Aster share a static villager model; the wisp is static because it has no limbs to rig.
+- New vanilla-JS loader for binary glTF files (`js/gltf.js`), CPU skeletal animation (`js/skeleton.js`), and a model
+  library with per-frame instance lists (`js/models.js`).
+  - A second WebGPU pipeline (`shaders/model.wgsl`) draws textured, skinned, instanced models with the same toon
+    lighting and fog as the world shader.
+  - Models outside the view or beyond the fog are skipped.
+  - Until the models load, or if they fail, the old procedural shapes draw instead.
+- Settlement cottages, workshops and archives use the cottage model fitted to their plot. Village trees no longer
+  grow through plots, the pond or the gates.
+- Audio from ElevenLabs (`assets/audio/`):
+  - A looping score for each area (Hearthvale, the past, Whisperwood, the vault, the Citadel), crossfaded on travel.
+  - 18 sound effects covering combat, pickups, portals, menus, building, weapon evolution and fishing.
+  - Every resident line is voiced, as is Aster's line in the past; music ducks under speech.
+  - Audio now starts with "Begin the Chronicle". The pause-menu slider runs 0–1. The synthesized chimes remain as
+    a fallback.
+- Painted title screen and character portraits on the HUD, the conversation screen and Aster's message.
+- Asset sources and voices are listed in `assets/CREDITS.md`.
+- 97 automated tests (was 89).
+  - New tests cover parsing every model, the rigs and clips, model placement, model instances in `buildWorld`,
+    enemy animation, the skinned sword swing, and that every sound cue, track, voiced line and image exists.
+  - `npm run test:browser` now waits for the models to load and fails on any asset load warning. It adds a scenario
+    that talks to Mira, and scales its timings to the measured frame rate.
+

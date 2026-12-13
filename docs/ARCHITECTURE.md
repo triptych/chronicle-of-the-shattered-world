@@ -39,3 +39,25 @@
 4. Add a transform hierarchy and glTF import pipeline for authored characters/props.
 5. Add animation clips, skeletons and a fixed-step collision/physics layer.
 6. Move saves to IndexedDB with autosave slots and migration tests.
+
+## Models and audio (1.0.0-rc.3)
+
+- `js/gltf.js` parses the Meshy GLB files (one primitive, one base-colour JPEG, optional skin and clips) without a
+  library. `js/models.js` loads them while the title screen is shown and decodes each texture into a mip chain with
+  `createImageBitmap`.
+- `buildWorld(state, time, models)` takes an optional `InstanceList`. With it, cottages, trees, the waystone,
+  residents, the hero and enemies are added as model instances; without it (Node tests, or before loading
+  finishes) the procedural shapes draw as before.
+- Skinned characters are posed on the CPU each frame:
+  - Walk and run clips are sampled by distance travelled and blended by speed.
+  - Procedural layers add the sword swing, enemy wind-up, dodge crouch, hit flinch and breathing.
+  - The resulting joint palettes go to one storage buffer.
+- `renderer.attachModels()` builds the model pipeline (`shaders/model.wgsl`).
+  - Vertex layout, 40 bytes: position, normal, UV, joints uint8x4, weights unorm8x4.
+  - Instance data (matrix, tint, joint offset, flash) is a storage buffer.
+  - Each model is one indexed, instanced draw after the world draw, in the same pass. Static models skip skinning.
+  - Instances outside the frustum or past the fog are culled on the CPU.
+- `js/audio.js` routes music, sound effects, voices and the synth fallback through separate gain buses.
+  - Files are fetched and decoded on first use, and sound effects are preloaded when audio starts.
+  - Music crossfades between areas and ducks under voiced lines.
+
