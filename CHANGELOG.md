@@ -175,6 +175,10 @@
   pond is water now: fish from the rim or the jetty.
 - Tall props between Rowan and the camera are hidden so they never fill the screen.
 - Saves from earlier versions load unchanged. Everything still draws with the old shapes if an asset fails to load.
+- Fixed: a blank screen after updating, when the browser kept an old cached copy of the world shader alongside the
+  new code. Shaders are now always revalidated, the world pipeline's bind group layout is declared explicitly (an
+  older shader still draws), and persistent GPU errors or a lost GPU device show a message with the fix (a hard
+  refresh) instead of a blank canvas.
 - Fixed: the sword swing flipped the blade up and back (the arm rose and fell along the same path). It now winds
   up overhead, chops down in front and recovers; heavy blows use their full, slower timing.
 - 120 Node tests (was 111): prop placement (nothing blocks an interactable, pickup, quest spot, plot, the high
