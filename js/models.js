@@ -5,7 +5,10 @@ import {restPose, sampleClip, blendPose, nodeMatrices, jointPalette, rotateAbout
 import {multiply} from './math.js';
 
 const WALK_IDLE = new Set(['rowan']);
-export const MODEL_NAMES = ['rowan', 'guardian', 'wisp', 'sentinel', 'architect', 'cottage', 'tree', 'waystone', 'villager_f', 'villager_m'];
+export const CHARACTER_NAMES = ['rowan', 'guardian', 'wisp', 'sentinel', 'architect', 'villager_f', 'villager_m'];
+// Scenery and props (see props.js and world.js).
+export const PROP_NAMES = ['cottage', 'tree', 'waystone', 'shard', 'tallow', 'brassbird', 'lantern', 'vaultdoor', 'forestgate', 'citadelgate', 'windmill', 'dummy', 'chest', 'runestone', 'altar', 'brazier', 'pillar', 'gearpillar', 'flower', 'rocks', 'bush', 'crates', 'garden', 'mushrooms', 'well'];
+export const MODEL_NAMES = [...CHARACTER_NAMES, ...PROP_NAMES];
 
 export class ModelLibrary {
   // Fetch and parse every model; textures are decoded into mip chains with createImageBitmap.

@@ -117,6 +117,14 @@ After restoring the waystone, travel to the western gate at (-29, 18) and press 
 
 See `docs/RELEASE-CANDIDATE.md` for the final milestone scope and outstanding validation. Talk to recruited residents with F outside their cottage. Standard gamepad: left stick move, right stick camera, A dodge, B attack, X heavy, Y interact, LB guard, RB target, LT lumen bomb, Start pause, Select inventory. Touch controls appear on touch-screen (coarse-pointer) devices; see Controls. Audio is optional in Pause. Autosave occurs every 30 gameplay seconds.
 
+## A dressed, textured world (1.0.0-rc.5)
+
+- The ground, paths, cobbles, dungeon floors and walls, planks and water use tiling textures painted with ElevenLabs.
+- Meshy models now stand in for what were flat shapes: gates, the vault door, a windmill, a well, lanterns, crates,
+  gardens, the training dummy, Tallow, the brass bird, memory shards, forest landmarks, and dungeon pillars,
+  braziers, chests and altars. Bushes, rocks, flowers and mushrooms dress the village and the forest.
+- Solid props block Rowan; the pond can no longer be walked on (fish from its rim or the jetty).
+
 ## Intro, tutorial and quests (1.0.0-rc.4)
 
 - **Intro:** a new journey opens with a narrated five-panel storybook. Skip it with "Skip intro" or Esc; advance

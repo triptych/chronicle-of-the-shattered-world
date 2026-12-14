@@ -157,3 +157,23 @@
 - 111 Node tests (was 97): every quest completed through the real systems, rewards paid once, arrow routing,
   lessons and tips, camera directions and the new assets. The browser test (13 scenarios) now checks the intro,
   the first lessons, the objective arrow and the quest log; `ONLY=<regex>` runs a subset.
+
+## 1.0.0-rc.5 — A dressed, textured world
+- Surfaces are textured: ten tiling materials painted with ElevenLabs image generation (meadow grass, dirt path,
+  cobbles, forest floor, vault floor and wall, Citadel floor and wall, planks, water). They are projected in world
+  space, so walls, floors and props of any size share one scale. The pond's water drifts.
+- 22 new Meshy models replace the flat shapes:
+  - Village: the vault door, the Whisperwood and Citadel gates, a windmill, a well, lanterns along the high street
+    and around the waystone, market crates, vegetable gardens, the training dummy, bushes and rocks.
+  - Flying things: Tallow is now a clockwork-moth model, the photo-subject bird is a brass bird circling the
+    rooftops, and memory shards and the quest beacon are glowing crystals.
+  - Whisperwood: a trail gate, mushrooms, flowers, bushes and rocks; the timber, stone and bloom landmarks use a
+    chest, a runestone and a flower model.
+  - Vault and Citadel: stone or gear pillars and flickering braziers (blue in the Citadel) in every room, chests for
+    guardian caches, and an altar at the goal.
+- Props that block (wells, crates, rocks, lanterns, pillars, braziers) stop Rowan; bushes and flowers do not. The
+  pond is water now: fish from the rim or the jetty.
+- Tall props between Rowan and the camera are hidden so they never fill the screen.
+- Saves from earlier versions load unchanged. Everything still draws with the old shapes if an asset fails to load.
+- 119 Node tests (was 111): prop placement (nothing blocks an interactable, pickup, quest spot, plot, the high
+  street or a dungeon room), the pond, and the texture set. The browser test also waits for the textures.

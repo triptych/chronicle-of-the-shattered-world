@@ -16,7 +16,7 @@ const RIGGED = ['rowan', 'guardian', 'sentinel', 'architect', 'villager_f'];
 test('every Meshy model parses with geometry, UVs and an embedded JPEG texture', () => {
   for (const name of MODEL_NAMES) {
     const g = glb(name), count = g.positions.length / 3;
-    assert.ok(count > 1000, name);
+    assert.ok(count > 300, name); // small props such as rocks are deliberately low-poly
     assert.equal(g.normals.length, count * 3, name);
     assert.equal(g.uvs.length, count * 2, name);
     assert.ok(g.indices.length % 3 === 0 && g.indices.every(i => i < count), name);
