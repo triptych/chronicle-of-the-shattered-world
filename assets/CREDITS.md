@@ -20,6 +20,24 @@ Made with Meshy text-to-3D (preview, then refine with textures), then repacked w
 | `tree.glb` | Village and Whisperwood trees | static |
 | `waystone.glb` | The waystone (dim until restored) | static |
 
+Added in 1.0.0-rc.5 (all static; 1024 px textures for the large pieces, 512 px for the small ones):
+
+| File | Used for |
+|---|---|
+| `vaultdoor.glb`, `forestgate.glb`, `citadelgate.glb` | The vault door and the gates to Whisperwood and the Citadel (and the forest's trail gate) |
+| `windmill.glb`, `well.glb`, `garden.glb` | The windmill photo subject, the village well, settlement gardens |
+| `lantern.glb`, `crates.glb`, `dummy.glb` | Street lanterns, market crates, the training dummy |
+| `tallow.glb`, `brassbird.glb`, `shard.glb` | Tallow the clockwork moth, the brass bird, memory shards and the quest beacon |
+| `chest.glb`, `runestone.glb`, `flower.glb` | Guardian caches and forest landmarks (timber, stone, moonflower / silk bloom) |
+| `pillar.glb`, `gearpillar.glb`, `brazier.glb`, `altar.glb` | Vault and Citadel rooms and the dungeon goal |
+| `bush.glb`, `rocks.glb`, `mushrooms.glb` | Scenery in the village and the forest |
+
+## Textures — ElevenLabs image generation (`assets/textures/`)
+
+Painted with ElevenLabs image generation (Recraft v4.1 flash) from original prompts, then cropped to one repeat,
+flattened and cross-faded at the edges so they tile, and saved as 512 px WebP: `grass`, `path`, `cobble`,
+`forest`, `vfloor`, `vwall`, `cfloor`, `cwall`, `wood`, `water`.
+
 ## Art — ElevenLabs image generation (`assets/art/`)
 
 - `title.webp`: title-screen painting.

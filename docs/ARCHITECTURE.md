@@ -19,7 +19,8 @@
 ## WebGPU conventions
 
 - WGSL sources live in `shaders/` and are imported as raw text by the local development server/bundler. Shader text is loaded with browser `fetch()` during renderer initialization; no bundler is required.
-- Vertex layout: position (float32x3), color (float32x3), normal (float32x3), 36-byte stride.
+- Vertex layout: position (float32x3), color (float32x4: rgb plus texture layer), normal (float32x3), 40-byte
+  stride (`STRIDE` in `js/mesh.js`). See "Textures and props" below.
 - Camera uniform is a column-major 4×4 view-projection matrix.
 - Depth format: `depth24plus`; preferred surface format from `navigator.gpu`.
 - Keep bind group layouts explicit as material complexity grows.
@@ -79,3 +80,20 @@
   if audio is off or fails.
 - `cameraBasis(yaw)` in `js/world.js` gives the camera's forward and right directions on the ground. Movement, the
   default dodge and the objective arrow all use it; a unit test checks it against `getCamera`.
+
+## Textures and props (1.0.0-rc.5)
+
+- World vertices carry a fourth colour value: the surface texture layer (0 = flat colour). `MeshBuilder` passes it
+  through, and `T(name, tint)` in `js/world.js` builds such a colour from `MAT` in `js/textures.js`.
+- `js/textures.js` loads `assets/textures/*.webp` (512 px, tileable) with mip chains;
+  `renderer.attachTextures()` copies them into one `texture_2d_array`. Until they load (and in the Node tests) a
+  1×1 white layer stands in, so textured surfaces show their tint.
+- `shaders/world.wgsl` samples the layer triplanar in world space at a per-material scale (`SCALE`, one entry per
+  texture), adds a low-frequency second sample to break up repeats, and scrolls the water layer with time (passed
+  in the camera uniform's fog `z`).
+- `js/props.js` holds each area's static scenery as data: `sceneProps(state)` returns `{model, x, z, height,
+  facing, r, tint, glow}` entries (cached per area). `buildWorld` draws them; `constrainProps` in the frame's movement
+  step pushes Rowan out of any prop with a collision radius `r`, and keeps the village pond's water off limits.
+  Village placement avoids `villageKeepClear()` (every interactable, pickup and quest spot) and the building plots;
+  dungeon props sit in room corners away from corridors and the cache.
+- `buildWorld` skips tall props that lie between Rowan and the camera.

@@ -100,6 +100,7 @@ const scenarios = [
       if (!/heart of light/.test(first) || !/sky broke/.test(second)) errs.push(`intro panels: "${first}" / "${second}"`);
     }
     await page.waitForFunction(() => window.__models, null, { timeout: 60000 }).catch(() => errs.push('Meshy models never finished loading'));
+    await page.waitForFunction(() => window.__textures === true, null, { timeout: 30000 }).catch(() => errs.push('surface textures never loaded'));
     await page.waitForTimeout(800);
     // The game clamps each frame to 33ms of game time, so under software WebGPU (often ~12fps here) it runs
     // slower than real time. Scale every hold and wait so each step covers the intended game time.

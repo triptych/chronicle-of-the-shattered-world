@@ -3,9 +3,13 @@
 import {parseGLB} from './gltf.js';
 import {restPose, sampleClip, blendPose, nodeMatrices, jointPalette, rotateAbout, transformPoint, compose} from './skeleton.js';
 import {multiply} from './math.js';
+import {swingArc} from './characters.js';
 
 const WALK_IDLE = new Set(['rowan']);
-export const MODEL_NAMES = ['rowan', 'guardian', 'wisp', 'sentinel', 'architect', 'cottage', 'tree', 'waystone', 'villager_f', 'villager_m'];
+export const CHARACTER_NAMES = ['rowan', 'guardian', 'wisp', 'sentinel', 'architect', 'villager_f', 'villager_m'];
+// Scenery and props (see props.js and world.js).
+export const PROP_NAMES = ['cottage', 'tree', 'waystone', 'shard', 'tallow', 'brassbird', 'lantern', 'vaultdoor', 'forestgate', 'citadelgate', 'windmill', 'dummy', 'chest', 'runestone', 'altar', 'brazier', 'pillar', 'gearpillar', 'flower', 'rocks', 'bush', 'crates', 'garden', 'mushrooms', 'well'];
+export const MODEL_NAMES = [...CHARACTER_NAMES, ...PROP_NAMES];
 
 export class ModelLibrary {
   // Fetch and parse every model; textures are decoded into mip chains with createImageBitmap.
@@ -103,10 +107,9 @@ export class InstanceList {
       if (hips !== undefined) pose[hips * 7 + 1] += Math.sin(time * 2.2) * .6;
     }
     // Sword swing layered on top: raise the right arm forward about the shoulder (model space, +Z forward).
-    const attack = Math.max(0, Math.min(1, (actor.swingTime || 0) / .42));
-    const slash = raise ?? Math.sin(attack * Math.PI) * 2.2;
+    const slash = raise ?? swingArc(actor);
     const arm = model.node.RightArm, hand = model.node.RightHand, fore = model.node.RightForeArm;
-    const matrices = nodeMatrices(model, pose, slash > .001 ? (i, m) => {
+    const matrices = nodeMatrices(model, pose, Math.abs(slash) > .001 ? (i, m) => {
       if (i !== arm) return null;
       return multiply(rotateAbout(transformPoint(m, [0, 0, 0]), [1, 0, 0], -slash), m);
     } : null);
@@ -119,7 +122,8 @@ export class InstanceList {
     // Blade: from the grip, the forearm direction turned ~100 degrees forward about the model X axis.
     const grip = transformPoint(matrices[hand], [0, 0, 0]), elbow = transformPoint(matrices[fore], [0, 0, 0]);
     const d = [grip[0] - elbow[0], grip[1] - elbow[1], grip[2] - elbow[2]], len = Math.hypot(...d) || 1;
-    const a = -1.75, c = Math.cos(a), s = Math.sin(a);
+    // Past the downswing the wrist follows through, tipping the blade down along the forearm.
+    const a = -1.75 + Math.max(0, -slash) * 2.4, c = Math.cos(a), s = Math.sin(a);
     const blade = [d[0] / len, (d[1] * c - d[2] * s) / len, (d[1] * s + d[2] * c) / len];
     const local = [grip[0] + blade[0] * .9 / (height / model.height), grip[1] + blade[1] * .9 / (height / model.height), grip[2] + blade[2] * .9 / (height / model.height)];
     // Nudge the grip slightly into the palm.

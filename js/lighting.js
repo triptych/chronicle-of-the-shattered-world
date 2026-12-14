@@ -5,4 +5,4 @@ export function lightingFor(state){
  if(state.timeline?.era==='past')return {sky:[.91,.73,.46],sun:[-.65,.65,.3],warm:[1,.87,.65],fog:[18,65]};
  return {sky:[.55,.78,.89],sun:[-.45,.82,.36],warm:[1,.96,.82],fog:[20,75]};
 }
-export function packLighting(vp,eye,light){return new Float32Array([...vp,...eye,0,...light.sky,0,...light.sun,0,...light.warm,0,...light.fog,0,0]);}
+export function packLighting(vp,eye,light){return new Float32Array([...vp,...eye,0,...light.sky,0,...light.sun,0,...light.warm,0,...light.fog,light.time||0,0]);}
