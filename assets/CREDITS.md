@@ -25,6 +25,9 @@ Made with Meshy text-to-3D (preview, then refine with textures), then repacked w
 - `title.webp`: title-screen painting.
 - `portrait_rowan.webp`, `portrait_mira.webp`, `portrait_tobin.webp`, `portrait_elowen.webp`, `portrait_aster.webp`:
   character portraits, centre-cropped to 384 px squares.
+- `portrait_tallow.webp`: Tallow, the clockwork moth who teaches the tutorial (384 px square).
+- `intro_1.webp` … `intro_5.webp`: the five intro storybook panels (1280×720): the heart of light over Hearthvale,
+  the Shattering, the village forgetting, Rowan listening to an old lantern, and Rowan setting out at the waystone.
 
 ## Music — ElevenLabs music (`assets/audio/music/`)
 
@@ -39,7 +42,8 @@ enemydeath, bomb, death, pickup, portal, click, evolve, splash, build, quest.
 
 ## Voices — ElevenLabs text to speech (`assets/audio/voice/`)
 
-Every line the residents speak, plus Aster's line in the past, normalised to −16 LUFS.
+Every line the residents speak, Aster's line in the past, the intro narration and Tallow's tutorial lines,
+normalised to −16 LUFS.
 
 | Character | Voice (ElevenLabs library) | Files |
 |---|---|---|
@@ -47,3 +51,5 @@ Every line the residents speak, plus Aster's line in the past, normalised to −
 | Tobin | Alan Ace | `tobin_intro`, `tobin_request`, `tobin_lore`, `tobin_thanks` |
 | Elowen | Nan – Warm Vintage Storyteller | `elowen_intro`, `elowen_request`, `elowen_lore`, `elowen_thanks` |
 | Aster | Eldrin | `aster_grove` |
+| Narrator (intro) | Claire | `intro_1` … `intro_5` |
+| Tallow | Clover | `tallow_hello`, `tallow_shards`, `tallow_vault`, `tallow_restored` |

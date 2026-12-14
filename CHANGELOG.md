@@ -126,4 +126,34 @@
     enemy animation, the skinned sword swing, and that every sound cue, track, voiced line and image exists.
   - `npm run test:browser` now waits for the models to load and fails on any asset load warning. It adds a scenario
     that talks to Mira, and scales its timings to the measured frame rate.
+- Mobile controls redesigned.
+  - An analog stick on the left replaces the arrow buttons, and pushing it to the edge runs.
+  - The actions sit in a four-way pad on the right: Attack at the bottom (large, gold), Guard at the top, Heavy on
+    the left and Dodge on the right. Target and Bomb appear only inside dungeons.
+  - Touch screens never ask you to "press F": prompts become a gold "✋" button you tap to interact, and key hints
+    such as "(I)" are hidden from buttons and messages.
+  - The menu buttons become round icons in a column (portrait) or a row (landscape). The quest card collapses to
+    its title; tap it to expand.
+  - The browser test drives the stick and taps the prompt on a phone in portrait and in landscape.
 
+## 1.0.0-rc.4 — Intro, tutorial and quests
+- Intro: a narrated, five-panel painted storybook plays when a new journey begins (new ElevenLabs art and
+  narration). Skip, Next, tap, Enter or → to advance; replay it from Pause.
+- Tutorial: Tallow, a clockwork moth, flutters around Rowan and teaches eight lessons in order (walk, look, run,
+  strike and heavy blow on a new training dummy, dodge, guard, find the shards), then gives ten one-time tips as new
+  things come up. Text follows the input in use (keyboard, touch or gamepad); four lines are voiced. Skip from the
+  hint, and turn tips on or off from Pause. Saves from before this version skip the lessons.
+- Quests: five main-story chapters and 14 side quests from Tallow, Mira, Tobin and Elowen, with rewards.
+  - The Chronicle (C, or 📜 on touch screens) lists them with objectives, progress and rewards; choose which one to
+    follow.
+  - The HUD card shows the followed quest's next objective. A gold arrow at the top of the screen and a gold
+    beacon in the world point to it, through the right exit, gate or waystone when it is in another area or era.
+  - New and completed quests are announced with the giver's portrait.
+- Title screen: "Continue the Chronicle" and "New journey" (tap twice to confirm) when a save exists.
+- Fixed: with the camera turned, strafing and diagonal movement went the wrong way (movement mirrored the camera's
+  sideways direction).
+- On phones, the toast moves below Tallow's hint in portrait; in landscape the hint sits above the ✋ prompt and the
+  toast clears the menu icons.
+- 111 Node tests (was 97): every quest completed through the real systems, rewards paid once, arrow routing,
+  lessons and tips, camera directions and the new assets. The browser test (13 scenarios) now checks the intro,
+  the first lessons, the objective arrow and the quest log; `ONLY=<regex>` runs a subset.

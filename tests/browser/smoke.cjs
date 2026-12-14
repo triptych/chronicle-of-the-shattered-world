@@ -3,6 +3,7 @@
 // Fails on any console error or warning (including a model or audio file that fails to load),
 // GPU validation error, blank frame, missing Meshy models or wrong HUD state.
 // Run: npm run test:browser   (needs Playwright + Chromium; screenshots go to tests/browser/out/)
+// ONLY=<regex> runs just the matching scenarios, e.g. ONLY=touch or ONLY='fresh|quests'.
 const { chromium } = require('playwright');
 const fs = require('fs');
 const http = require('http');
@@ -25,7 +26,13 @@ const base = (o = {}) => ({ version: 1, time: 100, scene: 'village',
   settlement: { width: 10, height: 10, buildings: [], residents: [], level: 0, starterGranted: true },
   ...o });
 const scenarios = [
-  { name: 'fresh-village', save: null, steps: [{ key: 'KeyW', ms: 800 }], expectFloor: 'Hearthvale' },
+  // A new journey: the intro storybook, then Tallow's first lesson (walk), which moves on to the next (look)
+  // once Rowan has walked; the gold arrow points at the nearest memory shard.
+  { name: 'fresh-village', save: null, intro: true, steps: [{ wait: 600, text: '#tutorial-hint strong' }, { text: '#objective .label' }, { key: 'KeyW', ms: 1800 }, { wait: 800, text: '#tutorial-hint strong', shot: 'tutorial' }],
+    expectFloor: 'Hearthvale', expectTexts: ['Walking', 'Looking around', 'Find the memory shards (0/3)'], expectQuest: 'A Light in the Ruins' },
+  // The Chronicle (C): side quests are listed; following one moves the HUD card and arrow to it.
+  { name: 'quests', save: base(), steps: [{ wait: 400 }, { key: 'KeyC', ms: 60 }, { wait: 400, shot: 'log', text: '#quest-content' }, { click: '#quest-content button:not([disabled])' }, { wait: 200 }, { key: 'KeyC', ms: 60 }, { wait: 500, text: '#objective .label' }],
+    expectFloor: 'Hearthvale', expectTexts: ['Side quests', 'A Hearth for Someone', 'Reward: 20 crowns', 'Completed (2)'], expectQuest: 'A Hearth for Someone' },
   { name: 'vault', save: base({ player: { x: 0, z: -24 } }), steps: [{ key: 'KeyF', ms: 100 }, { wait: 600 }, { key: 'KeyW', ms: 1500 }, { key: 'KeyJ', ms: 1500 }], expectFloor: 'Memory Vault', expectToast: 'The Memory Vault remembers you.' },
   { name: 'vault-fight', save: base({ player: { x: 0, z: -24 }, inventory: { shards: 0, coins: 50, materials: { timber: 0, stone: 0, ore: 0, crystal: 4, essence: 2, fiber: 4, parts: 2 }, items: { lumen_bomb: 2 }, weapons: [{ id: 'wayfarer_blade', xp: 0, equipped: true }] } }),
     steps: [{ key: 'KeyF', ms: 100 }, { wait: 500 }, { key: 'KeyW', ms: 2900 }, { key: 'KeyT', ms: 60 }, { key: 'KeyG', ms: 60 }, { wait: 200, toast: 1 }, ...Array.from({ length: 8 }, () => [{ key: 'KeyJ', ms: 900 }, { wait: 150, toast: 1 }]).flat()],
@@ -46,7 +53,8 @@ const scenarios = [
   const URL_ = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch({ channel: 'chromium', args: '--enable-unsafe-webgpu --ignore-gpu-blocklist --enable-unsafe-swiftshader --enable-features=Vulkan,WebGPUService --use-angle=vulkan --use-vulkan=swiftshader'.split(' ') });
   let failures = 0;
-  for (const sc of scenarios) {
+  const only = process.env.ONLY ? new RegExp(process.env.ONLY) : null, run = name => !only || only.test(name);
+  for (const sc of scenarios.filter(sc => run(sc.name))) {
     const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
     const errs = [];
     page.on('console', m => { if (['error', 'warning'].includes(m.type()) && !/favicon|external Instance/.test(m.text() + m.location().url)) errs.push(`[${m.type()}] ${m.text()}`); });
@@ -78,6 +86,19 @@ const scenarios = [
     await page.goto(URL_);
     if (sc.name === 'fresh-village') await page.waitForTimeout(800), await page.screenshot({ path: `${OUT}/title.png` });
     await page.click('#start-button');
+    if (sc.intro) {
+      // The storybook: check the first two panels, then skip the rest.
+      await page.waitForSelector('#intro-screen:not([hidden])', { timeout: 15000 }).catch(() => errs.push('the intro never appeared'));
+      await page.waitForTimeout(1500);
+      const first = await page.$eval('#intro-screen .intro-text', e => e.textContent);
+      await page.screenshot({ path: `${OUT}/intro-1.png` });
+      await page.click('#intro-next'); await page.waitForTimeout(1500);
+      const second = await page.$eval('#intro-screen .intro-text', e => e.textContent);
+      await page.screenshot({ path: `${OUT}/intro-2.png` });
+      await page.click('#intro-skip');
+      await page.waitForSelector('#intro-screen', { state: 'hidden', timeout: 5000 }).catch(() => errs.push('Skip did not close the intro'));
+      if (!/heart of light/.test(first) || !/sky broke/.test(second)) errs.push(`intro panels: "${first}" / "${second}"`);
+    }
     await page.waitForFunction(() => window.__models, null, { timeout: 60000 }).catch(() => errs.push('Meshy models never finished loading'));
     await page.waitForTimeout(800);
     // The game clamps each frame to 33ms of game time, so under software WebGPU (often ~12fps here) it runs
@@ -87,6 +108,7 @@ const scenarios = [
     const toasts = [], texts = [];
     for (const st of sc.steps) {
       if (st.key) { await page.keyboard.down(st.key); await page.waitForTimeout((st.ms || 200) * slow); await page.keyboard.up(st.key); toasts.push(await page.$eval('#toast', e => e.textContent)); }
+      if (st.click) await page.click(st.click);
       if (st.waitToast) await page.waitForFunction(t => window.__toasts.some(x => x.includes(t)), st.waitToast, { timeout: 15000 }).catch(() => errs.push(`never saw "${st.waitToast}"`));
       if (st.wait) await page.waitForTimeout(st.wait * slow);
       if (st.toast) toasts.push(await page.$eval('#toast', e => e.textContent) + ' [hp ' + await page.$eval('#health-text', e => e.textContent) + ']');
@@ -103,6 +125,8 @@ const scenarios = [
     if (sc.expectFloor && hud.floor !== sc.expectFloor) errs.push(`floor ${hud.floor} != ${sc.expectFloor}`);
     if (!(colours > 8)) errs.push(`frame looks blank (${colours} colours)`);
     if (sc.expectToast && !toasts.some(t => t.includes(sc.expectToast))) errs.push(`missing toast "${sc.expectToast}"`);
+    for (const t of sc.expectTexts || []) if (!texts.some(x => x.includes(t))) errs.push(`missing text "${t}" in ${JSON.stringify(texts.map(x => x.slice(0, 60)))}`);
+    if (sc.expectQuest && hud.quest !== sc.expectQuest) errs.push(`tracked quest "${hud.quest}" != "${sc.expectQuest}"`);
     if (sc.expectText && !texts.some(t => t.includes(sc.expectText))) errs.push(`missing text "${sc.expectText}"`);
     if (sc.expectHpAbove && !(parseInt(hud.hp) > sc.expectHpAbove)) errs.push(`hp ${hud.hp} not above ${sc.expectHpAbove}`);
     const ok = !errs.length;
@@ -112,8 +136,37 @@ const scenarios = [
     errs.forEach(e => console.log('   ' + e));
     await page.close();
   }
+  // Touch: on a phone-sized touch screen, walk with the analog stick until the waystone prompt appears,
+  // check it is a tappable button without keyboard hints, then tap it.
+  for (const [orientation, viewport] of [['portrait', { width: 390, height: 844 }], ['landscape', { width: 844, height: 390 }]].filter(([o]) => run('touch-' + o))) {
+    const ctx = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
+    const page = await ctx.newPage(), errs = [];
+    page.on('console', m => { if (['error', 'warning'].includes(m.type()) && !/favicon|external Instance/.test(m.text() + m.location().url)) errs.push(`[${m.type()}] ${m.text()}`); });
+    page.on('pageerror', e => errs.push(`[pageerror] ${e.message}`));
+    await page.addInitScript(save => { localStorage.clear(); localStorage.setItem('chronicle-shattered-world-save-v1', save); }, JSON.stringify(base({ player: { x: 0, z: 22 } })));
+    await page.goto(URL_);
+    await page.tap('#start-button');
+    await page.waitForFunction(() => window.__models, null, { timeout: 60000 }).catch(() => errs.push('Meshy models never finished loading'));
+    const layout = await page.evaluate(() => ({ stick: !!document.getElementById('touch-stick')?.offsetWidth, hints: [...document.querySelectorAll('.key-hint')].some(e => e.offsetWidth), keys: document.querySelector('.hud-bottom').offsetWidth }));
+    if (!layout.stick || layout.hints || layout.keys) errs.push(`touch layout wrong ${JSON.stringify(layout)}`);
+    const b = await (await page.$('#touch-stick')).boundingBox(), cx = b.x + b.width / 2, cy = b.y + b.height / 2, cdp = await ctx.newCDPSession(page);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: cx, y: cy, id: 1 }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: cx, y: cy - 40, id: 1 }] });
+    let prompt = '';
+    for (let i = 0; i < 100 && !prompt; i++) { await page.waitForTimeout(100); prompt = await page.$eval('#interaction', e => e.hidden ? '' : e.textContent); }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    if (!/^✋ Examine the waystone$/.test(prompt)) errs.push(`prompt was "${prompt}"`);
+    else { await page.tap('#interaction'); await page.waitForTimeout(600); }
+    const toast = await page.$eval('#toast', e => e.textContent);
+    if (toast !== 'The village lanterns are glowing again.') errs.push(`tap gave "${toast}"`);
+    await page.screenshot({ path: `${OUT}/touch-${orientation}.png` });
+    if (errs.length) failures++;
+    console.log(`${errs.length ? 'FAIL' : 'PASS'} touch-${orientation} prompt="${prompt}" toast="${toast}"`);
+    errs.forEach(e => console.log('   ' + e));
+    await ctx.close();
+  }
   await browser.close();
   server.close();
-  console.log(failures ? `${failures} scenario(s) failed` : `all ${scenarios.length} scenarios passed`);
+  console.log(failures ? `${failures} scenario(s) failed` : `all ${scenarios.filter(sc => run(sc.name)).length + ['portrait', 'landscape'].filter(o => run('touch-' + o)).length} scenarios passed`);
   process.exitCode = failures ? 1 : 0;
 })();

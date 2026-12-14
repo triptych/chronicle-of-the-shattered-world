@@ -1,0 +1,22 @@
+Chronicle of the Shattered World 1.0.0-rc.4 — test results (2026-12-13)
+
+npm test:
+# tests 111
+# pass 111
+# fail 0
+
+npm run test:browser (headless Chromium, SwiftShader WebGPU; touch scenarios emulate a phone):
+PASS fresh-village fps=13 floor=Hearthvale hp=100 / 100 coins=0 quest="A Light in the Ruins" colours=326
+PASS quests fps=17 floor=Hearthvale hp=100 / 100 coins=50 quest="A Hearth for Someone" colours=312
+PASS vault fps=26 floor=Memory Vault hp=100 / 100 coins=50 quest="A Door Beneath the Hill" colours=40
+PASS vault-fight fps=24 floor=Memory Vault hp=100 / 100 coins=72 quest="A Door Beneath the Hill" colours=48
+PASS forest fps=16 floor=Whisperwood Forest hp=100 / 100 coins=50 quest="A Door Beneath the Hill" colours=122
+PASS past fps=15 floor=Hearthvale — Past hp=100 / 100 coins=50 quest="Echoes of Yesterday" colours=223
+PASS citadel fps=19 floor=Clockwork Citadel hp=100 / 100 coins=50 quest="The Shattered Sky" colours=50
+PASS death fps=23 floor=Hearthvale hp=100 / 100 coins=50 quest="A Door Beneath the Hill" colours=309
+PASS regen fps=18 floor=Hearthvale hp=75 / 100 coins=50 quest="A Door Beneath the Hill" colours=308
+PASS menus fps=19 floor=Hearthvale hp=100 / 100 coins=70 quest="A Door Beneath the Hill" colours=277
+PASS social fps=16 floor=Hearthvale hp=100 / 100 coins=70 quest="A Door Beneath the Hill" colours=339
+PASS touch-portrait prompt="✋ Examine the waystone" toast="The village lanterns are glowing again."
+PASS touch-landscape prompt="✋ Examine the waystone" toast="The village lanterns are glowing again."
+all 13 scenarios passed

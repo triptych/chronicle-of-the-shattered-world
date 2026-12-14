@@ -61,3 +61,21 @@
   - Files are fetched and decoded on first use, and sound effects are preloaded when audio starts.
   - Music crossfades between areas and ducks under voiced lines.
 
+
+## Intro, tutorial and quests (1.0.0-rc.4)
+
+- `js/state.js` builds a new game (`fresh`) and loads a save (`hydrate`). The Node tests use the same functions,
+  so the tests and the game start from identical state.
+- `js/quests.js` is data: each quest has an `unlock(state)`, `objectives(state)` (text, have/need, done) and a
+  `target(state)` (where the arrow should point). Objectives read existing game state, so quests need no extra
+  bookkeeping beyond `state.quests` (`done`, `seen`, `tracked`, a few counters). `updateQuests(state)` marks quests
+  seen and done, pays side-quest rewards once, and returns events that `main.js` turns into toasts.
+- `route(state, target)` turns a target in another area or era into the next step: the vault entrance, the forest
+  exit, the Whisperwood or Citadel gate, the vault door or the waystone portal.
+- `js/tutorial.js` holds Tallow's eight lessons and ten tips. `updateTutorial(tutorial, state, ctx)` picks the hint
+  to show; `main.js` feeds it counters with `note()` (distance walked, camera turned, dummy hits...). Saves from
+  before the tutorial existed skip the lessons.
+- `js/intro.js` plays the storybook. Each panel advances when its narration ends, or after a reading-time fallback
+  if audio is off or fails.
+- `cameraBasis(yaw)` in `js/world.js` gives the camera's forward and right directions on the ground. Movement, the
+  default dodge and the objective arrow all use it; a unit test checks it against `getCamera`.
