@@ -1,8 +1,8 @@
 Chronicle of the Shattered World 1.0.0-rc.5 — test results (2026-12-14)
 
 npm test:
-# tests 119
-# pass 119
+# tests 120
+# pass 120
 # fail 0
 
 npm run test:browser (headless Chromium, SwiftShader WebGPU; touch scenarios emulate a phone; waits for models and textures):

@@ -93,8 +93,10 @@ test('rigged enemies animate: walking and winding up change the joint palette', 
 
 test('the skinned hero still swings a sword', () => {
   const list = library.frame();
-  const rest = list.character('rowan', {x: 0, z: 0}, 0), swing = list.character('rowan', {x: 0, z: 0, swingTime: .21}, 0);
-  assert.ok(swing.tip[1] > rest.tip[1] + .5, 'the blade rises during a swing');
+  const at = u => list.character('rowan', {x: 0, z: 0, facing: Math.PI, swingTime: .42 * (1 - u), swingDuration: .42}, 0);
+  const rest = list.character('rowan', {x: 0, z: 0, facing: Math.PI}, 0), windup = at(.2), strike = at(.5);
+  assert.ok(windup.tip[1] > rest.tip[1] + .5 && windup.tip[2] < rest.tip[2] - .5, 'the blade goes up and back over the head first');
+  assert.ok(strike.tip[1] < rest.tip[1] - .5 && strike.tip[2] > .4, 'then chops down in front of Rowan');
   assert.ok(rest.grip[1] > .6 && rest.grip[1] < 1.3, 'the grip sits at hand height');
 });
 

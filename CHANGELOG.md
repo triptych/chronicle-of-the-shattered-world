@@ -175,5 +175,7 @@
   pond is water now: fish from the rim or the jetty.
 - Tall props between Rowan and the camera are hidden so they never fill the screen.
 - Saves from earlier versions load unchanged. Everything still draws with the old shapes if an asset fails to load.
-- 119 Node tests (was 111): prop placement (nothing blocks an interactable, pickup, quest spot, plot, the high
+- Fixed: the sword swing flipped the blade up and back (the arm rose and fell along the same path). It now winds
+  up overhead, chops down in front and recovers; heavy blows use their full, slower timing.
+- 120 Node tests (was 111): prop placement (nothing blocks an interactable, pickup, quest spot, plot, the high
   street or a dungeon room), the pond, and the texture set. The browser test also waits for the textures.

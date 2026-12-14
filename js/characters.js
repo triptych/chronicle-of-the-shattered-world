@@ -1,7 +1,11 @@
 // Local-space articulated models. Forward is -Z; angles are radians.
 import {STRIDE} from './mesh.js';
 export function trackMotion(actor,x,z,dt){const dx=actor.x-x,dz=actor.z-z,d=Math.hypot(dx,dz);actor.motionSpeed=dt>0?d/dt:0;if(d>0.0001)actor.facing=Math.atan2(-dx,-dz);actor.stride=(actor.stride||0)+d*2.8;}
-export function pose(actor,time){const speed=actor.motionSpeed||0,walk=Math.min(1,speed/4.2),swing=Math.sin(actor.stride||0)*.65*walk;const attack=Math.max(0,Math.min(1,(actor.swingTime||0)/.42));return {bob:Math.sin(time*3)*.025+Math.abs(swing)*.09,leg:swing,arm:-swing,slash:Math.sin(attack*Math.PI)*2.2,crouch:actor.dodgeTime>0?.36:0,flinch:actor.flash>0||actor.hurtTime>0?.12:0};}
+// Sword swing as a shoulder angle (radians; 0 = arm at rest, positive = raised forward, negative = swept back),
+// over the swing's progress u from 0 to 1: a quick wind-up overhead, a fast chop down and through, then a recovery.
+export const SWING={windup:.24,strike:.48,top:2.55,low:-.3};
+export function swingArc(actor){const d=actor.swingDuration||.42,t=actor.swingTime||0;if(t<=0)return 0;const u=Math.max(0,Math.min(1,1-t/d)),{windup,strike,top,low}=SWING;if(u<windup){const k=u/windup;return top*(1-(1-k)*(1-k));}if(u<strike){const k=(u-windup)/(strike-windup);return top+(low-top)*k*k;}const k=(u-strike)/(1-strike);return low*(1-k*k*(3-2*k));}
+export function pose(actor,time){const speed=actor.motionSpeed||0,walk=Math.min(1,speed/4.2),swing=Math.sin(actor.stride||0)*.65*walk;return {bob:Math.sin(time*3)*.025+Math.abs(swing)*.09,leg:swing,arm:-swing,slash:swingArc(actor),crouch:actor.dodgeTime>0?.36:0,flinch:actor.flash>0||actor.hurtTime>0?.12:0};}
 // Transform generated local geometry including normals, preserving the renderer layout.
 export function modelTransform(mesh,start,x,z,yaw,scale=1){const c=Math.cos(yaw),s=Math.sin(yaw);for(let i=start;i<mesh.data.length;i+=STRIDE){const a=mesh.data[i],b=mesh.data[i+2],nx=mesh.data[i+7],nz=mesh.data[i+9];mesh.data[i]=x+scale*(a*c+b*s);mesh.data[i+1]*=scale;mesh.data[i+2]=z+scale*(-a*s+b*c);mesh.data[i+7]=nx*c+nz*s;mesh.data[i+9]=-nx*s+nz*c;}}
 const skin=[.83,.61,.44],hair=[.29,.16,.09],boot=[.16,.19,.22],gold=[.88,.68,.29],steel=[.65,.77,.83];
